@@ -1,0 +1,3492 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>대한민국 구석구석 클론코딩</title>
+
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-gov-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="css/reset.css" />
+    <!-- Link Swiper's CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="css/swiper.css" />
+    <!-- 디자인 토큰(CSS 변수): 다른 CSS보다 먼저 연결 -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.js"></script>
+
+    <!-- script -->
+    <script src="js/script.js" defer></script>
+    <script src="js/swHero.js" defer></script>
+    <script src="js/swQuick.js" defer></script>
+    <script src="js/swAi.js" defer></script>
+    <script src="js/swPromoBanner.js" defer></script>
+    <script src="js/swHealingTravel.js" defer></script>
+    <script src="js/swTrendTravel.js" defer></script>
+    <script src="js/swOngoingEvent.js" defer></script>
+    <script src="js/swMainEvent.js" defer></script>
+    <script src="js/swPromoBannerBox.js" defer></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- header -->
+      <header class="header">
+        <!-- 메뉴가 열렸을 때 아래 화면을 어둡게 (처음엔 숨김 → JS 단계에서 .header에 is-menu-open) -->
+        <div class="header-dim"></div>
+        <!-- inner box -->
+        <div class="inner">
+          <!-- logo -->
+          <h1 class="logo">
+            <a href="#">
+              <img src="assets/images/logo_big.png" alt="대한민국 구석구석" />
+            </a>
+          </h1>
+
+          <!-- navigation -->
+          <nav class="nav">
+            <ul class="depth1-wrap">
+              <li class="depth1-travel">
+                <a href="#" class="depth1-btn">
+                  여행
+                  <span class="icon-pg-chevron-md">
+                    <img
+                      src="assets/icons/guide_chevron_dw24.svg"
+                      alt="다운 아이콘"
+                    />
+                  </span>
+                </a>
+                <!-- depth2: 여행 메가 메뉴 (2026-12-09 원본 구조, 처음엔 숨김 → JS 단계에서 is-open) -->
+                <div class="depth2-wrap" id="depth2-1">
+                  <div class="depth2-inner">
+                    <div class="depth2-sub">
+                      <strong class="depth2-title">여행 정보</strong>
+                      <ul class="depth3-list">
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_article24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">여행기사</span>
+                            <p>
+                              여행의 영감을 더해주는 생생한 여행기사를 확인해
+                              보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_spot24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">여행지</span>
+                            <p>
+                              대한민국 구석구석 다양한 여행지를 확인해 보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_festival24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">축제/공연/행사</span>
+                            <p>전국 각지의 축제와 공연, 행사를 소개합니다.</p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_course24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">여행코스</span>
+                            <p>
+                              여행 준비에 딱! 다양한 국내 여행코스를 확인해
+                              보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_guidebook24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">여행가이드북</span>
+                            <p>
+                              지역별 핵심 정보를 담은 가이드북을 확인해 보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_tastychart24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">음식점 검색 순위</span>
+                            <p>
+                              내비게이션 빅데이터가 알려주는 지역별 인기 맛집
+                              TOP10을 확인해 보세요.
+                            </p>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="depth2-sub">
+                      <strong class="depth2-title">여행 서비스</strong>
+                      <ul class="depth3-list">
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_event24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">이벤트</span>
+                            <p>
+                              다양한 혜택과 즐거움이 가득한 이벤트를 한눈에
+                              확인해 보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_product24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">여행상품 홍보관</span>
+                            <p>
+                              관광벤처기업, 여행사 등이 추천하는 국내 여행상품을
+                              소개합니다.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_letter24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">가볼래-터</span>
+                            <p>
+                              매월 제철 여행 정보를 받아보고 여행 복권 혜택도
+                              누려보세요.
+                            </p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_badgeland24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">배지랜드</span>
+                            <p>미션을 완료하고 나만의 배지를 모아보세요.</p>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#" class="depth3-link">
+                            <span class="depth3-icon"
+                              ><img
+                                src="assets/icons/menu_depth3_wallpaper24.svg"
+                                alt=""
+                            /></span>
+                            <span class="depth3-title">월페이퍼</span>
+                            <p>
+                              소장하고 싶은 대한민국 구석구석의 여행지 사진을
+                              저장해 보세요.
+                            </p>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="depth1-rec">
+                <a href="#" class="depth1-btn">
+                  추천
+                  <span class="icon-pg-ai">
+                    <img src="assets/icons/text_ai15.svg" alt="AI 아이콘" />
+                  </span>
+                  <span class="icon-pg-chevron-md">
+                    <img
+                      src="assets/icons/guide_chevron_dw24.svg"
+                      alt="다운 아이콘"
+                    />
+                  </span>
+                </a>
+                <!-- depth2: 추천 메뉴 (2026-12-09 원본 구조, 처음엔 숨김 → JS 단계에서 is-open) -->
+                <div class="depth2-wrap" id="depth2-2">
+                  <div class="depth2-inner">
+                    <div class="depth2-sub">
+                      <a href="#" class="depth2-card">
+                        <strong class="depth2-title">AI콕콕</strong>
+                        <p>
+                          나의 관심사 및 유사한 성향의 사용자 데이터를<br />분석하여
+                          맞춤형 여행 정보를 제공합니다.
+                        </p>
+                      </a>
+                    </div>
+                    <div class="depth2-sub">
+                      <a href="#" class="depth2-card">
+                        <strong class="depth2-title">AI콕콕 플래너</strong>
+                        <p>
+                          여행 지역, 기간, 테마를 입력하면,<br />AI가 최적의
+                          여행 코스를 생성해 주는 서비스입니다.
+                        </p>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="depth1-theme">
+                <a href="#">테마</a>
+              </li>
+              <li class="depth1-area">
+                <a href="#">지역</a>
+              </li>
+              <li class="add-type">
+                <a href="#">디지털관광주민증</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- utils -->
+          <div class="header-util">
+            <button class="icon-pg btn-search" aria-label="검색">
+              <img src="assets/icons/guide_search24.svg" alt="검색 아이콘" />
+            </button>
+            <div class="util-sub">
+              <a href="#" aria-label="이용 가이드" class="icon-pg btn-guide">
+                <img
+                  src="assets/icons/menu_info20.svg"
+                  alt="이용 가이드 아이콘"
+                />
+              </a>
+              <button aria-label="로그인" class="icon-pg btn-login profile">
+                <img src="assets/icons/login24.svg" alt="로그인 아이콘" />
+              </button>
+              <a href="#" aria-label="여행지도" class="icon-pg btn-map">
+                <img src="assets/icons/travelmap24.svg" alt="여행지도 아이콘" />
+              </a>
+              <div class="language-wrap">
+                <button aria-label="언어선택">
+                  <span class="icon-pg btn-lang">
+                    <img src="assets/icons/lanquage20.svg" alt="언어 아이콘" />
+                  </span>
+                  <span class="language">한국어</span>
+                  <span class="icon-pg-chevron-sm">
+                    <img
+                      src="assets/icons/guide_chevron_dw24.svg"
+                      alt="다운 아이콘"
+                    />
+                  </span>
+                </button>
+                <div class="language-layer">
+                  <ul>
+                    <li>
+                      <a href="#">한국어</a>
+                    </li>
+                    <li>
+                      <a href="#">English</a>
+                    </li>
+                    <li>
+                      <a href="#">日本語</a>
+                    </li>
+                    <li>
+                      <a href="#">中文 ( 简体 )</a>
+                    </li>
+                    <li>
+                      <a href="#">中文 ( 繁體 )</a>
+                    </li>
+                    <li>
+                      <a href="#">Deutsch</a>
+                    </li>
+                    <li>
+                      <a href="#">Français</a>
+                    </li>
+                    <li>
+                      <a href="#">Español</a>
+                    </li>
+                    <li>
+                      <a href="#">Pусский</a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- main -->
+      <main class="main">
+        <!-- 히어로 영역 (2026-11-20 원본 기준, docs/reference/hero.md 참고) -->
+        <section class="hero-sec">
+          <!-- Swiper 라이브러리 사용예정, 클래스네임 바뀔수도 있음 -->
+          <div class="swiper sw-hero">
+            <!-- 카드 묶음: 원본 10장 (2026-12-09), 사진은 원본에서 내려받음 (hero_1~10.png, 940 × 626) -->
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_1.png"
+                    alt="반짝이는 풍경도, 혼자만의 여백도 완벽한 계절"
+                  />
+                </span>
+                <a href="#">
+                  <strong>겨울 여행 일기를 장식할 하이라이트🎇</strong>
+                  <em>반짝이는 풍경도, 혼자만의 여백도 완벽한 계절</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 2 (원본 2) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_2.png"
+                    alt="멋진 겨울명소에서 나만의 상상력을 펼쳐보세요!"
+                  />
+                </span>
+                <a href="#">
+                  <strong>대한민국 명소발굴 100X100 프로젝트!</strong>
+                  <em>멋진 겨울명소에서 나만의 상상력을 펼쳐보세요!</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 3 (원본 3) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_3.png"
+                    alt="진주 남강 따라, 철길 따라👣"
+                  />
+                </span>
+                <a href="#">
+                  <strong>진주의 오늘을 만나는 로컬 여행</strong>
+                  <em>진주 남강 따라, 철길 따라👣</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 4 (원본 4) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_4.png"
+                    alt="수험생 한정 할인 혜택&amp;선착순 선물까지!"
+                  />
+                </span>
+                <a href="#">
+                  <strong
+                    >수능 스트레스를 날려버릴<br />전국 테마파크 &amp;
+                    할인여행지 모음.zip</strong
+                  >
+                  <em>수험생 한정 할인 혜택&amp;선착순 선물까지!</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 5 (원본 5) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_5.png"
+                    alt="대한민국 관광이 새로운 역사를 썼습니다."
+                  />
+                </span>
+                <a href="#">
+                  <strong>방한 외국인 관광객 2,000만 명 돌파!</strong>
+                  <em>대한민국 관광이 새로운 역사를 썼습니다.</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 6 (원본 6) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_6.png"
+                    alt="지역관광 부스터 - 밀양 억새 트레킹 후기"
+                  />
+                </span>
+                <a href="#">
+                  <strong>나를 마주하는 시간, 영남알프스</strong>
+                  <em>지역관광 부스터 - 밀양 억새 트레킹 후기</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 7 (원본 7) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_7.png"
+                    alt="레트로 쇼핑 성지에서 즐기는 보물찾기⭐"
+                  />
+                </span>
+                <a href="#">
+                  <strong>블랙프라이데이엔 전통시장으로!</strong>
+                  <em>레트로 쇼핑 성지에서 즐기는 보물찾기⭐</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 8 (원본 8) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_8.png"
+                    alt="지역관광 부스터 여행상품과 함께, 설레는 여행을 떠나보세요!"
+                  />
+                </span>
+                <a href="#">
+                  <strong>지금 예약하면 할인까지 부스트!</strong>
+                  <em
+                    >지역관광 부스터 여행상품과 함께, 설레는 여행을
+                    떠나보세요!</em
+                  >
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 9 (원본 9) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_9.png"
+                    alt="해남에서 만나는 정원 속 여유"
+                  />
+                </span>
+                <a href="#">
+                  <strong>머물기만 해도 쉼이 되는 곳🌿</strong>
+                  <em>해남에서 만나는 정원 속 여유</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+              <!-- 카드 10 (원본 10) -->
+              <div class="swiper-slide">
+                <span class="hero-img">
+                  <img
+                    src="assets/images/hero_10.png"
+                    alt="코끼리바위부터 고즈넉한 사찰까지⭐"
+                  />
+                </span>
+                <a href="#">
+                  <strong>입장료 0원! 가볍게 즐기는 서산</strong>
+                  <em>코끼리바위부터 고즈넉한 사찰까지⭐</em>
+                  <span class="view">
+                    자세히 보기
+                    <span class="icon-pg-chevron-sm rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 이전 / 다음 버튼 -->
+            <div class="nav-btn">
+              <div class="swiper-button-prev">
+                <button class="btn-pg-icon-full-lg" aria-label="이전 슬라이드">
+                  <!-- guide_arrow_right24.svg -->
+                  <span class="icon-pg-arwright-lg lt">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 12L19 12"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 5L19 12L12 19"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+              <div class="swiper-button-next">
+                <button class="btn-pg-icon-full-lg" aria-label="다음 슬라이드">
+                  <!-- guide_arrow_right24.svg -->
+                  <span class="icon-pg-arwright-lg">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5 12L19 12"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M12 5L19 12L12 19"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 페이지 표시 + 일시정지 -->
+            <div class="page-btn">
+              <div class="swiper-pagination"></div>
+
+              <div class="rolling">
+                <button
+                  type="button"
+                  class="icon-pg-play"
+                  aria-label="메인 슬라이드 자동 넘김 정지"
+                >
+                  <span class="stop">
+                    <!-- guide_stop24.svg -->
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="5"
+                        y="3"
+                        width="5"
+                        height="18"
+                        rx="2.5"
+                        fill="#3D3D43"
+                      />
+                      <rect
+                        x="14"
+                        y="3"
+                        width="5"
+                        height="18"
+                        rx="2.5"
+                        fill="#3D3D43"
+                      />
+                    </svg>
+                  </span>
+                  <span class="play">
+                    <!-- guide_play24.svg -->
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.2589 10.7397C21.247 11.3156 21.247 12.6844 20.2589 13.2603L7.35603 20.781C6.32416 21.3824 5 20.6741 5 19.5207L5 4.4793C5 3.32588 6.32416 2.61757 7.35604 3.21902L20.2589 10.7397Z"
+                        fill="#3D3D43"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 빠른메뉴 영역 (2026-11-24 원본 HTML 구조 기준) -->
+        <section class="main-quick-nav">
+          <h3>완벽한 여행 준비를 위한 <strong>구석구석 서비스</strong></h3>
+          <!-- 빠른 메뉴 목록: Swiper 구조, 모바일에서는 가로 슬라이드 -->
+          <div class="swiper sw-quick">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide swiper-slide-active">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu7.png" alt="" />
+                  </span>
+                  <strong>디지털관광주민증</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu9.png" alt="" />
+                  </span>
+                  <strong>대한민국 반값여행</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu2.png" alt="" />
+                  </span>
+                  <strong>지역 인기 음식점</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu3.png" alt="" />
+                  </span>
+                  <strong>가볼래-터</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu4.png" alt="" />
+                  </span>
+                  <strong>배지랜드</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu5.png" alt="" />
+                  </span>
+                  <strong>축제달력</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu1.png" alt="" />
+                  </span>
+                  <strong>여행코스</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu6.png" alt="" />
+                  </span>
+                  <strong>여행상품</strong>
+                </a>
+              </div>
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="icon">
+                    <img src="assets/images/main_quick_menu8.png" alt="" />
+                  </span>
+                  <strong>여행가이드북</strong>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI기사 및 사용후기 영역 (2026-11-24 원본 구조 기준, docs/reference/ai-digest.md 참고) -->
+        <section class="ai-digest">
+          <!-- 제목 줄 -->
+          <div class="title-wrap">
+            <h3>
+              AI가 지금 막, <strong>여행기사ㆍ사용자 후기를 요약했어요.</strong>
+            </h3>
+            <button class="icon-pg-info-md" aria-label="AI 요약 안내">
+              <!-- 아이콘 자리: 원본 icon_pg_info_md (파일 없음) -->
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect width="32" height="32" rx="16" fill="#949499" />
+                <path
+                  d="M15.7759 10.272C15.2159 10.272 14.7439 10.096 14.3599 9.744C13.9919 9.376 13.8079 8.928 13.8079 8.4C13.8079 7.872 13.9919 7.432 14.3599 7.08C14.7439 6.728 15.2159 6.552 15.7759 6.552C16.3519 6.552 16.8239 6.728 17.1919 7.08C17.5759 7.432 17.7679 7.872 17.7679 8.4C17.7679 8.928 17.5759 9.376 17.1919 9.744C16.8239 10.096 16.3519 10.272 15.7759 10.272ZM12 24V21.792H14.7439V15.096C14.7439 14.568 14.4879 14.304 13.9759 14.304H12V12.096H14.4319C15.4239 12.096 16.1439 12.328 16.5919 12.792C17.0559 13.24 17.2879 13.96 17.2879 14.952V21.792H19.9999V24H12Z"
+                  fill="white"
+                />
+              </svg>
+            </button>
+            <!-- 설명 말풍선: 평소에는 숨김, JS 단계에서 열고 닫기 -->
+            <!-- ⓘ 말풍선 (원본 .wrap_layerpop, 처음엔 숨김 → JS 단계에서 is-open) -->
+            <div class="wrap-layerpop ui-pg-tooltip">
+              <div class="layerpop">
+                <div class="cont">
+                  <strong class="stit">‘여행기사’AI 요약</strong>
+                  <p>AI를 활용하여 여행기사의 요약 정보를 제공합니다.</p>
+                  <strong class="stit">‘사용자 후기’AI 요약</strong>
+                  <p>
+                    AI를 활용하여 여행지에 대한 사용자 댓글을 요약하여
+                    제공합니다.<br />
+                    ※ 최근 3년 이내 작성된 댓글이 일정 개수 이상일 경우 제공
+                  </p>
+                </div>
+                <button type="button" class="close" aria-label="닫기">
+                  <span
+                    ><img src="assets/icons/guide_close24.svg" alt=""
+                  /></span>
+                </button>
+              </div>
+              <!-- 말풍선이 열리면 화면 전체를 어둡게 (원본 .dimmed) -->
+              <div class="dimmed"></div>
+            </div>
+          </div>
+          <!-- 카드 슬라이드: Swiper 구조 -->
+          <div class="swiper sw-ai">
+            <!-- 원본 5장 + loop용 복사본 5장 (2026-12-09, 모두 "사용자 후기"), 사진은 원본에서 내려받음 (ai_thumb_1~5) -->
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1, 2026-12-09) -->
+              <div class="swiper-slide">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong>가을날 가평의 매력을 만끽하러 다녀온 여행</strong>
+                  </div>
+                  <p>
+                    쁘띠프랑스는 매력적인 유럽 분위기를 느낄 수 있는 곳으로,
+                    다양한 볼거리와 먹거리가 있어 방문할 가치가 높습니다. 특히
+                    어린왕자와 피노키오 마을은 아이들에게 큰 인기를 끌며, 매번
+                    새로운 매력을 발견할 수 있습니다. 가평은 서울에서 가까워
+                    접근성이 좋고, 자연경관도 아름다워 여행하기에 적합합니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_1.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 2 (원본 2, 2026-12-09) -->
+              <div class="swiper-slide">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >[바다Pick!] “우리에게 바다는 부엌이지”, 해녀의 삶을
+                      맛보는 제주 바다 여행</strong
+                    >
+                  </div>
+                  <p>
+                    제주는 가족 여행으로도, 혼자서도 매력적인 곳입니다.
+                    세화해변의 에메랄드빛 바다와 해녀의 부엌은 꼭 방문해야 할
+                    필수 코스입니다. 해녀분들의 이야기를 들으며 자연과의 공존을
+                    느끼고, 겨울바다의 아름다움도 경험해보세요. 다음 제주 여행이
+                    기대됩니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_2.png" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 3 (원본 3, 2026-12-09) -->
+              <div class="swiper-slide">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong>여기소제</strong>
+                  </div>
+                  <p>
+                    여기소제는 대전 여행 중 감성을 느끼며 쉬어가기 좋은
+                    장소입니다. 과거와 현재가 어우러진 분위기에서 차와 케이크를
+                    즐길 수 있으며, 주말에는 인파가 많아 자리를 잡기 어려울 수
+                    있습니다. 방문 시 미리 계획하세요!
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_3.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 4 (원본 4, 2026-12-09) -->
+              <div class="swiper-slide">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >올해 마지막과 새해 첫 피드는 바다에서! 겨울 바다
+                      해돋이·해넘이 여행</strong
+                    >
+                  </div>
+                  <p>
+                    다대포 해수욕장은 넓은 백사장과 아름다운 해넘이로 유명하며,
+                    많은 이들이 추천합니다. 간월암 근처에서의 일몰과 은하수
+                    관찰도 황홀한 경험으로 남습니다. 솔섬은 바위와 소나무가
+                    어우러진 일몰 명소로, 사진 찍기 좋은 곳입니다. 호미곶에서의
+                    일출과 구룡포 일정도 좋은 코스입니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_4.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 5 (원본 5, 2026-12-09) -->
+              <div class="swiper-slide">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >[토박이연구소] 수능·공시·취업 합격 기도 명당 6곳 ::
+                      칠장사, 팔공산 갓바위, 문경새재, 연주대 응진전, 보리암,
+                      조계사</strong
+                    >
+                  </div>
+                  <p>
+                    문경새재와 팔공산 갓바위는 마음의 평화를 찾기에 좋은
+                    장소입니다. 특히 갓바위는 소원을 빌기 좋은 명소로, 아름다운
+                    경치와 함께 힐링할 수 있습니다. 가족과 함께 방문하면 더욱
+                    좋고, 기도하는 사람들의 모습이 인상적입니다. 자연을 즐기며
+                    소원을 빌고 싶은 분들에게 추천합니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_5.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- ↓ loop용 복사본 5장: 카드가 5장뿐이면 넓은 화면에서 양쪽이 비어요 (여행 코스와 같은 방법).
+                   점이 10개로 보이는 건 2부 JS 미션(진짜 카드 수만큼 점 그리기)에서 고쳐요. -->
+              <!-- 카드 1 복사본 (loop용) -->
+              <div class="swiper-slide" aria-hidden="true">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong>가을날 가평의 매력을 만끽하러 다녀온 여행</strong>
+                  </div>
+                  <p>
+                    쁘띠프랑스는 매력적인 유럽 분위기를 느낄 수 있는 곳으로,
+                    다양한 볼거리와 먹거리가 있어 방문할 가치가 높습니다. 특히
+                    어린왕자와 피노키오 마을은 아이들에게 큰 인기를 끌며, 매번
+                    새로운 매력을 발견할 수 있습니다. 가평은 서울에서 가까워
+                    접근성이 좋고, 자연경관도 아름다워 여행하기에 적합합니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_1.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 2 복사본 (loop용) -->
+              <div class="swiper-slide" aria-hidden="true">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >[바다Pick!] “우리에게 바다는 부엌이지”, 해녀의 삶을
+                      맛보는 제주 바다 여행</strong
+                    >
+                  </div>
+                  <p>
+                    제주는 가족 여행으로도, 혼자서도 매력적인 곳입니다.
+                    세화해변의 에메랄드빛 바다와 해녀의 부엌은 꼭 방문해야 할
+                    필수 코스입니다. 해녀분들의 이야기를 들으며 자연과의 공존을
+                    느끼고, 겨울바다의 아름다움도 경험해보세요. 다음 제주 여행이
+                    기대됩니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_2.png" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 3 복사본 (loop용) -->
+              <div class="swiper-slide" aria-hidden="true">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong>여기소제</strong>
+                  </div>
+                  <p>
+                    여기소제는 대전 여행 중 감성을 느끼며 쉬어가기 좋은
+                    장소입니다. 과거와 현재가 어우러진 분위기에서 차와 케이크를
+                    즐길 수 있으며, 주말에는 인파가 많아 자리를 잡기 어려울 수
+                    있습니다. 방문 시 미리 계획하세요!
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_3.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 4 복사본 (loop용) -->
+              <div class="swiper-slide" aria-hidden="true">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >올해 마지막과 새해 첫 피드는 바다에서! 겨울 바다
+                      해돋이·해넘이 여행</strong
+                    >
+                  </div>
+                  <p>
+                    다대포 해수욕장은 넓은 백사장과 아름다운 해넘이로 유명하며,
+                    많은 이들이 추천합니다. 간월암 근처에서의 일몰과 은하수
+                    관찰도 황홀한 경험으로 남습니다. 솔섬은 바위와 소나무가
+                    어우러진 일몰 명소로, 사진 찍기 좋은 곳입니다. 호미곶에서의
+                    일출과 구룡포 일정도 좋은 코스입니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_4.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+              <!-- 카드 5 복사본 (loop용) -->
+              <div class="swiper-slide" aria-hidden="true">
+                <div class="cont">
+                  <em>
+                    <span
+                      class="icon-filetex-sm icon-review"
+                      aria-hidden="true"
+                    >
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M14.6457 3.16818H9.34734C5.32872 3.16818 2.06818 6.42873 2.06818 10.4473C2.06818 14.466 4.66846 17.7265 8.68708 17.7265H9.30658L11.3118 20.5061C11.3933 20.6284 11.5238 20.7018 11.6705 20.7018C11.8172 20.7018 11.9476 20.6284 12.0291 20.5061L14.0344 17.7265H15.3141C19.3328 17.7265 21.933 14.466 21.933 10.4473C21.933 6.42873 18.6725 3.16818 14.6457 3.16818Z"
+                          fill="#333333"
+                          stroke="#333333"
+                          stroke-width="1.33636"
+                          stroke-miterlimit="10"
+                        />
+                        <circle cx="8" cy="10.5" r="1" fill="white" />
+                        <circle cx="12" cy="10.5" r="1" fill="white" />
+                        <circle cx="16" cy="10.5" r="1" fill="white" />
+                      </svg>
+                    </span>
+                    사용자 후기
+                  </em>
+                  <div class="tit">
+                    <strong
+                      >[토박이연구소] 수능·공시·취업 합격 기도 명당 6곳 ::
+                      칠장사, 팔공산 갓바위, 문경새재, 연주대 응진전, 보리암,
+                      조계사</strong
+                    >
+                  </div>
+                  <p>
+                    문경새재와 팔공산 갓바위는 마음의 평화를 찾기에 좋은
+                    장소입니다. 특히 갓바위는 소원을 빌기 좋은 명소로, 아름다운
+                    경치와 함께 힐링할 수 있습니다. 가족과 함께 방문하면 더욱
+                    좋고, 기도하는 사람들의 모습이 인상적입니다. 자연을 즐기며
+                    소원을 빌고 싶은 분들에게 추천합니다.
+                  </p>
+                  <span class="thumbs">
+                    <img src="assets/images/ai_thumb_5.jpg" alt="" />
+                  </span>
+                  <a href="#" class="btn-pg-xs"><span>바로가기</span></a>
+                </div>
+              </div>
+            </div>
+            <!-- 점 페이지 표시 (Swiper pagination type: bullets가 채워요) -->
+            <div class="swiper-pagination"></div>
+            <!-- 이전 / 다음 버튼 -->
+            <div class="page-btn">
+              <div class="swiper-button-prev">
+                <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                  <span class="icon-pg-chevron-xs lt">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M19 9L12 16L5 9"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <div class="swiper-button-next">
+                <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                  <span class="icon-pg-chevron-xs rt">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M19 9L12 16L5 9"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <!-- 점 모양 페이지 표시: 점은 Swiper가 만들어요 -->
+            <div class="swiper-pagination swiper-pagination-bullets"></div>
+          </div>
+        </section>
+
+        <!-- 홍보 배너 영역 1 (2026-11-30 원본 구조 기준, docs/reference/promo-banner.md 참고) -->
+        <section class="promo-banner">
+          <!-- 슬라이드: Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 6장 중 3장만 (정지 화면용) -->
+          <!-- 원본은 슬라이드마다 배경색이 달라요(데이터로 들어감: data/promo-banner.json) -->
+          <!-- Swiper -->
+          <div class="swiper sw-promo-banner">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide" style="background-color: #f7f4ef">
+                <a href="#">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_1_left.png" alt="" />
+                  </span>
+                  <span class="banner-img right">
+                    <img src="assets/images/promo_banner_1_right.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #ff3109">
+                      여행상품 최대 30% 할인! 지역관광 부스터
+                    </strong>
+                    <p style="color: #000">
+                      국내 10개 여행사와 함께, 인구감소지역의 다채로운 매력을
+                      경험할 수 있는 특별한 여행 상품을 만나보세요!
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide" style="background-color: #1a1519">
+                <a href="#">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_2_left.png" alt="" />
+                  </span>
+                  <span class="banner-img right">
+                    <img src="assets/images/promo_banner_2_right.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #fff">
+                      방한 외국인 관광객 2,000만 명 돌파!
+                    </strong>
+                    <p style="color: #fff">
+                      대한민국 관광이 새로운 역사를 썼습니다
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide" style="background-color: #4aadff">
+                <a href="#">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_3_left.png" alt="" />
+                  </span>
+                  <span class="banner-img right">
+                    <img src="assets/images/promo_banner_3_right.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #fff">
+                      대한민국 명소발굴 100x100 프로젝트
+                      <br />
+                      프로방랑러의 도장깨기 겨울편
+                    </strong>
+                    <p style="color: #fff">
+                      우리나라 명소 다녀오고 경품 받아가세요!
+                      <br />
+                      이벤트 일정: 2026.11.02.~11.30
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <div class="swiper-slide" style="background-color: #ffc53d">
+                <a href="#">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_4_left.png" alt="" />
+                  </span>
+                  <span class="banner-img right">
+                    <img src="assets/images/promo_banner_4_right.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #000">
+                      국내여행, 반값으로 떠날 기회🍁
+                    </strong>
+                    <p style="color: #000">
+                      지역사랑 휴가지원 사업
+                      <br />
+                      올가을 9개 지역 신규 추가!
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <div class="page-btn">
+              <div class="swiper-pagination"></div>
+              <div class="rolling">
+                <button class="icon-pg-play" aria-label="홍보배너 롤링 재생">
+                  <span class="stop">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <rect
+                          x="5"
+                          y="3"
+                          width="5"
+                          height="18"
+                          rx="2.5"
+                          fill="#3D3D43"
+                        />
+                        <rect
+                          x="14"
+                          y="3"
+                          width="5"
+                          height="18"
+                          rx="2.5"
+                          fill="#3D3D43"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="play">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M20.2589 10.7397C21.247 11.3156 21.247 12.6844 20.2589 13.2603L7.35603 20.781C6.32416 21.3824 5 20.6741 5 19.5207L5 4.4793C5 3.32588 6.32416 2.61757 7.35604 3.21902L20.2589 10.7397Z"
+                          fill="#3D3D43"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 여행 코스 추천 영역 (2026-12-01 원본 구조 기준, docs/reference/course.md 참고) -->
+        <section class="healing-travel">
+          <h3>
+            <strong>지금 떠나기 좋은 여행 코스 추천!</strong>
+          </h3>
+          <!-- 슬라이드를 감싸는 상자 (원본 .wrap, 가운데 정렬) -->
+          <div class="container">
+            <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 6장 (2026-12-01) -->
+            <!-- 원본의 카드 겹침(3D) 모양은 Swiper 옵션이라 지금은 빼요 -->
+            <div class="swiper sw-healing-travel">
+              <div class="swiper-wrapper">
+                <!-- 카드 1 (원본 1 · --base-rgb: 226, 84, 172) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_1.png"
+                        alt="여행코스 추천 카드 이미지-1"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 226, 84, 172">
+                      <strong>
+                        파도 소리 따라 걷는 시간🌊 <br />
+                        감성이 머무는 동해 여행
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 2 (원본 2 · --base-rgb: 255, 85, 7) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_2.png"
+                        alt="여행코스 추천 카드 이미지-2"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 255, 85, 7">
+                      <strong>
+                        빵만 먹고 오기엔 아쉬워! <br />
+                        걷고 보고 맛보는 대전 여행
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 3 (원본 3 · --base-rgb: 22, 22, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_3.png"
+                        alt="여행코스 추천 카드 이미지-3"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 22, 22, 19">
+                      <strong>
+                        손끝과 일상, 사진으로 <br />
+                        만나는 서울의 이야기📸
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 4 (원본 4 · --base-rgb: 57, 40, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_4.png"
+                        alt="여행코스 추천 카드 이미지-4"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 57, 40, 19">
+                      <strong>
+                        천년의 숨결이 머문 조계산 <br />
+                        고요한 순천의 하루🌄
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 5 (원본 5 · --base-rgb: 96, 124, 47) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_5.png"
+                        alt="여행코스 추천 카드 이미지-5"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 96, 124, 47">
+                      <strong>
+                        명주실 따라 취향을 잇는 <br />
+                        상주 함창 여행🧵
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 6 (원본 6 · --base-rgb: 106, 52, 33) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_6.png"
+                        alt="여행코스 추천 카드 이미지-6"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 106, 52, 33">
+                      <strong>
+                        시와 기도, 그림이 머문 <br />
+                        가을 용인 여행🎨
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+
+                <!-- Swiper loop를 위한 원본 카드세트 복사 -->
+                <!-- 카드 1 (원본 1 · --base-rgb: 226, 84, 172) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_1.png"
+                        alt="여행코스 추천 카드 이미지-1"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 226, 84, 172">
+                      <strong>
+                        파도 소리 따라 걷는 시간🌊 <br />
+                        감성이 머무는 동해 여행
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 2 (원본 2 · --base-rgb: 255, 85, 7) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_2.png"
+                        alt="여행코스 추천 카드 이미지-2"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 255, 85, 7">
+                      <strong>
+                        빵만 먹고 오기엔 아쉬워! <br />
+                        걷고 보고 맛보는 대전 여행
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 3 (원본 3 · --base-rgb: 22, 22, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_3.png"
+                        alt="여행코스 추천 카드 이미지-3"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 22, 22, 19">
+                      <strong>
+                        손끝과 일상, 사진으로 <br />
+                        만나는 서울의 이야기📸
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 4 (원본 4 · --base-rgb: 57, 40, 19) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_4.png"
+                        alt="여행코스 추천 카드 이미지-4"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 57, 40, 19">
+                      <strong>
+                        천년의 숨결이 머문 조계산 <br />
+                        고요한 순천의 하루🌄
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 5 (원본 5 · --base-rgb: 96, 124, 47) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_5.png"
+                        alt="여행코스 추천 카드 이미지-5"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 96, 124, 47">
+                      <strong>
+                        명주실 따라 취향을 잇는 <br />
+                        상주 함창 여행🧵
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <!-- 카드 6 (원본 6 · --base-rgb: 106, 52, 33) -->
+                <div class="swiper-slide">
+                  <a href="#">
+                    <span class="healing-img">
+                      <img
+                        src="assets/images/healing_travel_6.png"
+                        alt="여행코스 추천 카드 이미지-6"
+                      />
+                    </span>
+                    <div class="tit" style="--base-rgb: 106, 52, 33">
+                      <strong>
+                        시와 기도, 그림이 머문 <br />
+                        가을 용인 여행🎨
+                      </strong>
+                    </div>
+                  </a>
+                  <button class="icon-pg-heart-lg" aria-label="좋아요">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M20.84 4.60999C20.3292 4.099 19.7228 3.69364 19.0554 3.41708C18.3879 3.14052 17.6725 2.99817 16.95 2.99817C16.2275 2.99817 15.5121 3.14052 14.8446 3.41708C14.1772 3.69364 13.5708 4.099 13.06 4.60999L12 5.66999L10.94 4.60999C9.9083 3.5783 8.50903 2.9987 7.05 2.9987C5.59096 2.9987 4.19169 3.5783 3.16 4.60999C2.1283 5.64169 1.54871 7.04096 1.54871 8.49999C1.54871 9.95903 2.1283 11.3583 3.16 12.39L4.22 13.45L12 21.23L19.78 13.45L20.84 12.39C21.351 11.8792 21.7563 11.2728 22.0329 10.6053C22.3095 9.93789 22.4518 9.22248 22.4518 8.49999C22.4518 7.77751 22.3095 7.0621 22.0329 6.39464C21.7563 5.72718 21.351 5.12075 20.84 4.60999Z"
+                        fill="#000"
+                        fill-opacity="0.6"
+                        stroke="#fff"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 이전·다음 버튼 + 점 페이지 표시 (원본 .page_btn, AI 영역 버튼과 같은 모양) -->
+              <div class="page-btn">
+                <div class="swiper-button-prev">
+                  <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                    <span class="icon-pg-chevron-xs lt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+                <div class="swiper-button-next">
+                  <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                    <span class="icon-pg-chevron-xs rt">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M19 9L12 16L5 9"
+                          stroke="#3D3D43"
+                          stroke-width="1.6"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+                <!-- 점 모양 페이지 표시: 점은 Swiper가 만들어요 -->
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 색다른 주제 영역 (2026-12-03 원본 구조 기준, docs/reference/theme.md 참고) -->
+        <section class="trend-travel">
+          <!-- 배경(위쪽 435px 그라데이션)과 제목: 원본은 배경 상자 안에 제목이 있어요 -->
+          <div class="bg">
+            <h3>색다른 주제로 떠나는 여행!</h3>
+          </div>
+
+          <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 16장 (2026-12-03) -->
+          <div class="swiper sw-trend-travel">
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_1.png"
+                      alt="색다른 주제 카드 이미지-1"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>
+                      식도락도 락이다🍜<br />대구석 유저 PICK 맛집
+                    </strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 2 (원본 2) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_2.png"
+                      alt="색다른 주제 카드 이미지-2"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>반려견과 함께!<br />대한민국 구석구석🐾</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 3 (원본 3) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_3.png"
+                      alt="색다른 주제 카드 이미지-3"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>
+                      쏟아지는 별빛 속으로🌌<br />전국 별 보러 가기 좋은 곳
+                    </strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 4 (원본 4) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_4.png"
+                      alt="색다른 주제 카드 이미지-4"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>여행 포춘쿠키로 보는<br />오늘의 운세🥠</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 5 (원본 5) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_5.png"
+                      alt="색다른 주제 카드 이미지-5"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>즐길 거리 가득!<br />소도시 여행 버킷리스트</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 6 (원본 6) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_6.png"
+                      alt="색다른 주제 카드 이미지-6"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>빅데이터로 본<br />세대별 여행 트렌드</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 7 (원본 7) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_7.png"
+                      alt="색다른 주제 카드 이미지-7"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>어디로 튈지 모르는<br />랜덤 여행 뽑기💗</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 8 (원본 8) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_8.png"
+                      alt="색다른 주제 카드 이미지-8"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>
+                      가볼래-터 구독하고<br />제철여행지&amp;선물 받자
+                    </strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 9 (원본 9) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_9.png"
+                      alt="색다른 주제 카드 이미지-9"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>
+                      빅데이터가 알려주는<br />지역별 음식점 검색 순위
+                    </strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 10 (원본 10) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_10.png"
+                      alt="색다른 주제 카드 이미지-10"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>한국의 진짜 맛!<br />K-로컬 미식여행 33선</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 11 (원본 11) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_11.png"
+                      alt="색다른 주제 카드 이미지-11"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>공룡의 흔적을 따라서!<br />전국 공룡 여행지</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 12 (원본 12) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_12.png"
+                      alt="색다른 주제 카드 이미지-12"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>러닝하기 좋은 지금,<br />런 트립 명소 추천</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 13 (원본 13) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_13.png"
+                      alt="색다른 주제 카드 이미지-13"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>
+                      영감이 차오르는<br />전국 독서&amp;기록 여행지
+                    </strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 14 (원본 14) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_14.png"
+                      alt="색다른 주제 카드 이미지-14"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>빵 냄새 따라 떠나요!<br />전국 빵지순례 🥨</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 15 (원본 15) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_15.png"
+                      alt="색다른 주제 카드 이미지-15"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>겨울의 매력을<br />제대로 만나는 여행지❄️</strong>
+                  </div>
+                </a>
+              </div>
+              <!-- 카드 16 (원본 16) -->
+              <div class="swiper-slide">
+                <a href="#">
+                  <span class="trend-img">
+                    <img
+                      src="assets/images/trend_travel_16.png"
+                      alt="색다른 주제 카드 이미지-16"
+                    />
+                  </span>
+                  <div class="tit">
+                    <strong>내 취향에 맞는<br />차(茶) 여행지 찾기🍵</strong>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- 이전·다음 버튼 + 숫자·진행 막대 페이지 표시 (원본 .page_btn, 버튼은 AI 영역과 같은 모양) -->
+            <div class="page-btn">
+              <div class="swiper-button-prev">
+                <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                  <span class="icon-pg-chevron-xs lt">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M19 9L12 16L5 9"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <div class="swiper-button-next">
+                <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                  <span class="icon-pg-chevron-xs rt">
+                    <svg
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M19 9L12 16L5 9"
+                        stroke="#3D3D43"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </div>
+              <!-- 숫자(1 / 16) + 진행 막대 (원본 .custom_pagination_progressbar)
+                   - 진행 막대: Swiper pagination(type: progressbar)이 채워요
+                   - 숫자: Swiper가 아니라 원본이 직접 만든 함수가 init·slideChange 때 채워요 (원본 HTML은 빈 칸) -->
+              <div class="pagination-progress">
+                <div class="pagination-fraction">
+                  <strong>1</strong> / <span>16</span>
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 진행중인 전국 축제·공연·행사 영역 (2026-12-04 원본 구조 기준, docs/reference/festival.md 참고) -->
+        <section class="ongoing-event">
+          <h3>진행중인 <strong>전국의 축제ㆍ공연ㆍ행사</strong></h3>
+          <!-- 더보기 링크: 원본은 제목 다음, 슬라이드 앞에 있어요 (영역 오른쪽 위에 absolute) -->
+          <a
+            href="#"
+            class="more-view"
+            aria-label="진행중인 전국의 축제ㆍ공연ㆍ행사 더보기"
+          >
+            더보기
+            <span class="icon-pg-chevron-md rt">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke="#3D3D43"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+          <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 12장 (2026-12-04) -->
+          <div class="swiper sw-ongoing-event">
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_1.jpg"
+                      alt="제9회 전주가족영화제"
+                    />
+                  </span>
+                  <strong class="card-title">제9회 전주가족영화제</strong>
+                  <span class="card-date">2026. 12. 4. ~ 2026. 12. 5.</span>
+                </a>
+              </div>
+              <!-- 카드 2 (원본 2) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_2.jpg"
+                      alt="유성온천 크리스마스축제"
+                    />
+                  </span>
+                  <strong class="card-title">유성온천 크리스마스축제</strong>
+                  <span class="card-date">2026. 12. 4. ~ 2026. 12. 6.</span>
+                </a>
+              </div>
+              <!-- 카드 3 (원본 3) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_3.jpg"
+                      alt="광복로 겨울빛 트리축제"
+                    />
+                  </span>
+                  <strong class="card-title">광복로 겨울빛 트리축제</strong>
+                  <span class="card-date">2026. 12. 4. ~ 2027. 1. 31.</span>
+                </a>
+              </div>
+              <!-- 카드 4 (원본 4) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_4.jpg"
+                      alt="오슬로우 빈티지 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >오슬로우 빈티지 크리스마스 마켓</strong
+                  >
+                  <span class="card-date">2026. 12. 4. ~ 2026. 12. 20.</span>
+                </a>
+              </div>
+              <!-- 카드 5 (원본 5) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_5.jpg"
+                      alt="강남아이즈 미디어 윈터페스타"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >강남아이즈 미디어 윈터페스타</strong
+                  >
+                  <span class="card-date">2026. 12. 3. ~ 2026. 12. 27.</span>
+                </a>
+              </div>
+              <!-- 카드 6 (원본 6) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_6.jpg"
+                      alt="2026 럭키칠곡 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >2026 럭키칠곡 크리스마스 마켓</strong
+                  >
+                  <span class="card-date">2026. 12. 1. ~ 2027. 1. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 7 (원본 7) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_7.jpg"
+                      alt="2026 강릉 로컬 푸드 팝업스토어"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >2026 강릉 로컬 푸드 팝업스토어</strong
+                  >
+                  <span class="card-date">2026. 12. 1. ~ 2026. 12. 27.</span>
+                </a>
+              </div>
+              <!-- 카드 8 (원본 8) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_8.jpg"
+                      alt="해운대 빛축제"
+                    />
+                  </span>
+                  <strong class="card-title">해운대 빛축제</strong>
+                  <span class="card-date">2026. 11. 28. ~ 2027. 1. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 9 (원본 9) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_9.jpg"
+                      alt="울산 크리스마스 마켓"
+                    />
+                  </span>
+                  <strong class="card-title">울산 크리스마스 마켓</strong>
+                  <span class="card-date">2026. 11. 27. ~ 2026. 12. 26.</span>
+                </a>
+              </div>
+              <!-- 카드 10 (원본 10) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_10.png"
+                      alt="크리스마스 빌리지 부산 2026"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >크리스마스 빌리지 부산 2026</strong
+                  >
+                  <span class="card-date">2026. 11. 26. ~ 2026. 12. 25.</span>
+                </a>
+              </div>
+              <!-- 카드 11 (원본 11) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_11.jpg"
+                      alt="20세기 사진 거장전 - 빛, 시간을 멈추다"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >20세기 사진 거장전 - 빛, 시간을 멈추다</strong
+                  >
+                  <span class="card-date">2026. 11. 20. ~ 2027. 3. 28.</span>
+                </a>
+              </div>
+              <!-- 카드 12 (원본 12) -->
+              <div class="swiper-slide">
+                <a href="#" class="card">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/ongoing_event_12.png"
+                      alt="쿼드, 연극의 질문들：〈화염〉"
+                    />
+                  </span>
+                  <strong class="card-title"
+                    >쿼드, 연극의 질문들：〈화염〉</strong
+                  >
+                  <span class="card-date">2026. 11. 14. ~ 2026. 12. 6.</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 이전·다음 버튼: 원본은 따로 묶는 상자(.page_btn) 없이 swiper 안에 바로 있어요 -->
+            <div class="swiper-button-prev">
+              <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                <span class="icon-pg-chevron-xs lt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="swiper-button-next">
+              <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                <span class="icon-pg-chevron-xs rt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <!-- 숫자(1 / 12) + 진행 막대 (색다른 주제와 같은 모양)
+                 - 진행 막대: Swiper pagination(type: progressbar)이 채워요
+                 - 숫자: 원본이 직접 만든 함수가 init·slideChange 때 채워요 (JS 단계) -->
+            <div class="pagination-progress">
+              <div class="pagination-fraction">
+                <strong>1</strong> / <span>12</span>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 메인 이벤트 영역 (2026-12-07 원본 구조 기준, docs/reference/event.md 참고) -->
+        <section class="main-event">
+          <h3>이벤트</h3>
+          <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 10장 (2026-12-07)
+               - 카드 사진 위 이름표(em): 진행중(파랑) / 당첨자 발표(회색, is-winner) -->
+          <div class="swiper sw-main-event">
+            <div class="swiper-wrapper">
+              <!-- 카드 1 (원본 1) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_1.png"
+                      alt="내맘대로 눈밭 그림대회"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title">내맘대로 눈밭 그림대회</strong>
+                  <span class="card-date">2026. 12. 2. ~ 2026. 12. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 2 (원본 2) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_2.png"
+                      alt="전통시장 구석구석, 맞춤형 나만의 여행 집사! AI 관광집사 오픈 이벤트!"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title"
+                    >전통시장 구석구석, 맞춤형 나만의 여행 집사! AI 관광집사
+                    오픈 이벤트!</strong
+                  >
+                  <span class="card-date">2026. 12. 1. ~ 2026. 12. 9.</span>
+                </a>
+              </div>
+              <!-- 카드 3 (원본 3) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_3.png"
+                      alt="[대한민국 구석구석 X 서울 은평구청] 따박따박 은평 탐험! SNS 인증샷 이벤트"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title"
+                    >[대한민국 구석구석 X 서울 은평구청] 따박따박 은평 탐험! SNS
+                    인증샷 이벤트</strong
+                  >
+                  <span class="card-date">2026. 11. 27. ~ 2026. 12. 13.</span>
+                </a>
+              </div>
+              <!-- 카드 4 (원본 4) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_4.png"
+                      alt="한국의료비즈니스센터 가입 이벤트"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title"
+                    >한국의료비즈니스센터 가입 이벤트</strong
+                  >
+                  <span class="card-date">2026. 11. 26. ~ 2026. 12. 18.</span>
+                </a>
+              </div>
+              <!-- 카드 5 (원본 5) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_5.png"
+                      alt="야간관광 테마관 운영 만족도 조사"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title"
+                    >야간관광 테마관 운영 만족도 조사</strong
+                  >
+                  <span class="card-date">2026. 11. 25. ~ 2026. 12. 8.</span>
+                </a>
+              </div>
+              <!-- 카드 6 (원본 6) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_6.png"
+                      alt="관광인력전문포털(관광인) 사이트 이용 만족도 조사 이벤트"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title"
+                    >관광인력전문포털(관광인) 사이트 이용 만족도 조사
+                    이벤트</strong
+                  >
+                  <span class="card-date">2026. 11. 24. ~ 2026. 12. 9.</span>
+                </a>
+              </div>
+              <!-- 카드 7 (원본 7) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_7.jpg"
+                      alt="전통시장 설문조사 이벤트"
+                    />
+                    <em class="card-badge">진행중</em>
+                  </span>
+                  <strong class="card-title">전통시장 설문조사 이벤트</strong>
+                  <span class="card-date">2026. 11. 16. ~ 2026. 12. 10.</span>
+                </a>
+              </div>
+              <!-- 카드 8 (원본 8) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_8.png"
+                      alt="[대한민국 구석구석X남원시청] 늦가을 여행으로 찜! 남원 여행 버킷리스트 OX퀴즈"
+                    />
+                    <em class="card-badge is-winner">당첨자 발표</em>
+                  </span>
+                  <strong class="card-title"
+                    >[대한민국 구석구석X남원시청] 늦가을 여행으로 찜! 남원 여행
+                    버킷리스트 OX퀴즈</strong
+                  >
+                  <span class="card-date">2026. 11. 16. ~ 2026. 11. 29.</span>
+                </a>
+              </div>
+              <!-- 카드 9 (원본 9) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_9.png"
+                      alt="DMZ 평화관광 테마관 운영 만족도 조사"
+                    />
+                    <em class="card-badge is-winner">당첨자 발표</em>
+                  </span>
+                  <strong class="card-title"
+                    >DMZ 평화관광 테마관 운영 만족도 조사</strong
+                  >
+                  <span class="card-date">2026. 11. 12. ~ 2026. 12. 1.</span>
+                </a>
+              </div>
+              <!-- 카드 10 (원본 10) -->
+              <div class="swiper-slide">
+                <a href="#" class="card card-boxed">
+                  <span class="card-img">
+                    <img
+                      src="assets/images/main_event_10.png"
+                      alt="당신의 원픽 바다는?"
+                    />
+                    <em class="card-badge is-winner">당첨자 발표</em>
+                  </span>
+                  <strong class="card-title">당신의 원픽 바다는?</strong>
+                  <span class="card-date">2026. 11. 10. ~ 2026. 11. 22.</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- 이전·다음 버튼: 축제 영역처럼 swiper 안에 바로 있어요 -->
+            <div class="swiper-button-prev">
+              <button class="btn-pg-icon-full-xs" aria-label="이전 카드">
+                <span class="icon-pg-chevron-xs lt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <div class="swiper-button-next">
+              <button class="btn-pg-icon-full-xs" aria-label="다음 카드">
+                <span class="icon-pg-chevron-xs rt">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M19 9L12 16L5 9"
+                      stroke="#3D3D43"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+            </div>
+            <!-- 숫자(1 / 10) + 진행 막대 (색다른 주제·축제와 같은 모양)
+                 - 진행 막대: Swiper pagination(type: progressbar)이 채워요
+                 - 숫자: 원본이 직접 만든 함수가 init·slideChange 때 채워요 (JS 단계) -->
+            <div class="pagination-progress">
+              <div class="pagination-fraction">
+                <strong>1</strong> / <span>10</span>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+          <!-- 더보기 링크: 이 영역은 원본에서 슬라이드 다음에 있어요 (영역 오른쪽 위에 absolute) -->
+          <a href="#" class="more-view" aria-label="이벤트 더보기">
+            더보기
+            <span class="icon-pg-chevron-md rt">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke="#3D3D43"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        </section>
+
+        <!-- 홍보 배너 영역 2 (2026-12-08 원본 구조 기준, docs/reference/promo-banner.md "홍보 배너 2" 참고)
+             - 배너 1(화면 전체 폭)과 달리 1280 상자 안의 둥근 배너, 점(bullets) 페이지 표시 -->
+        <section class="promo-banner-box">
+          <!-- Swiper 구조(swiper > swiper-wrapper > swiper-slide), 원본 7장 (2026-12-08) -->
+          <div class="swiper sw-promo-banner-box">
+            <div class="swiper-wrapper">
+              <!-- 배너 1 (원본 1) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #ed6628">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_1.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #ffffff"
+                      >대한민국 관광사진전 시선너머</strong
+                    >
+                    <p style="color: #ffffff">
+                      BEYOND THE FRAME : YOUR NEXT KOREA
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 2 (원본 2) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #b4f0f6">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_2.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #3d3d3d"
+                      >배지 모으고 선물 받자💝</strong
+                    >
+                    <p style="color: #3d3d3d">대구석 리워드 서비스, 배지랜드</p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 3 (원본 3) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #784632">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_3.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #ffffff"
+                      >올해 최고의 K-관광마켓은 어디인가요?</strong
+                    >
+                    <p style="color: #ffffff">
+                      당신이 생각하는 올해 최고의 전통시장에 한 표를 보내주세요!
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 4 (원본 4) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #b3f2b3">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_4.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #3d3d3d"
+                      >대한민국 구석구석 Wallpaper</strong
+                    >
+                    <p style="color: #3d3d3d">지금 바로 소장해보세요!</p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 5 (원본 5) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #8fdaff">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_5.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #3d3d3d"
+                      >나를 위한 국내 여행지 추천! AI 콕콕</strong
+                    >
+                    <p style="color: #3d3d3d">
+                      나의 성향에 맞는 숨겨진 국내 여행지들을 만나보세요!
+                    </p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 6 (원본 6) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #f1e2ff">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_6.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #3d3d3d">여행을 PLAY 하다</strong>
+                    <p style="color: #3d3d3d">소리로 듣는 여행, 오디(Odii)</p>
+                  </div>
+                </a>
+              </div>
+              <!-- 배너 7 (원본 7) — 배경색·글자색은 원본 데이터(style 속성) -->
+              <div class="swiper-slide">
+                <a href="#" style="background-color: #1f70ea">
+                  <span class="banner-img">
+                    <img src="assets/images/promo_banner_box_7.png" alt="" />
+                  </span>
+                  <div class="cont">
+                    <strong style="color: #ffffff">디지털 관광주민증</strong>
+                    <p style="color: #ffffff">
+                      지역별 명예 주민증 받고 혜택 챙겨 알뜰한 여행 떠나보세요!
+                    </p>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- 점 + 정지/재생 버튼 (점은 Swiper pagination type: bullets가 만들어요) -->
+            <div class="page-btn">
+              <div class="swiper-pagination"></div>
+              <div class="rolling">
+                <button class="icon-pg-play" aria-label="홍보배너 롤링 정지">
+                  <span class="stop">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <rect
+                          x="5"
+                          y="3"
+                          width="5"
+                          height="18"
+                          rx="2.5"
+                          fill="#3D3D43"
+                        />
+                        <rect
+                          x="14"
+                          y="3"
+                          width="5"
+                          height="18"
+                          rx="2.5"
+                          fill="#3D3D43"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                  <span class="play">
+                    <span>
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M20.2589 10.7397C21.247 11.3156 21.247 12.6844 20.2589 13.2603L7.35603 20.781C6.32416 21.3824 5 20.6741 5 19.5207L5 4.4793C5 3.32588 6.32416 2.61757 7.35604 3.21902L20.2589 10.7397Z"
+                          fill="#3D3D43"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 여행 소식 영역 (2026-12-08 원본 구조 기준, docs/reference/news.md 참고)
+             - 슬라이드가 아니라 목록(ul) 3칸 -->
+        <section class="travel-news">
+          <h3 class="section-title">여행소식</h3>
+          <ul class="news-list">
+            <!-- 소식 1 (원본 1) — 이름표 배경색은 원본 데이터(style 속성) -->
+            <li>
+              <a href="#">
+                <em class="news-label" style="background-color: #d0e0f5">
+                  공지사항
+                </em>
+                <strong>
+                  개인위치정보 처리방침, 위치기반서비스 이용약관 변경 안내
+                </strong>
+                <span class="news-date">2026. 12. 7.</span>
+              </a>
+              <!-- 핀: 위에 고정된 소식 표시 (원본 .icon_pin_md) -->
+              <span class="icon-pin-md" aria-label="핀">
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.00009 21.9606L7.97581 15.9849M7.97581 15.9849L12.1229 20.0386C12.2611 20.1766 12.431 20.2787 12.6178 20.3358C12.8045 20.393 13.0024 20.4035 13.1942 20.3665C13.3859 20.3294 13.5657 20.246 13.7177 20.1234C13.8697 20.0008 13.9894 19.8429 14.0663 19.6633L16.5278 12.8807C16.5896 12.7364 16.6792 12.6056 16.7916 12.4959C16.904 12.3861 17.0369 12.2997 17.1827 12.2413L21.2491 11.2029C21.4326 11.1294 21.595 11.0116 21.7218 10.8599C21.8486 10.7083 21.9358 10.5275 21.9756 10.3339C22.0154 10.1403 22.0066 9.93979 21.9498 9.75043C21.8931 9.56106 21.7903 9.38871 21.6506 9.24883L14.2985 2.34945C14.1587 2.20977 13.9863 2.10697 13.7969 2.05025C13.6076 1.99353 13.4071 1.98467 13.2135 2.02446C13.0198 2.06426 12.8391 2.15146 12.6874 2.27826C12.5358 2.40506 12.4179 2.5675 12.3445 2.75102L11.0799 6.82755C11.0216 6.97338 10.9351 7.10628 10.8254 7.21866C10.7156 7.33104 10.5849 7.42069 10.4405 7.48249L3.88406 9.93384C3.70452 10.0107 3.54656 10.1304 3.42398 10.2824C3.3014 10.4344 3.21794 10.6142 3.18091 10.8059C3.14389 10.9977 3.15441 11.1956 3.21157 11.3823C3.26872 11.5691 3.37077 11.739 3.50878 11.8771L7.97581 15.9849Z"
+                    stroke="#333333"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </li>
+            <!-- 소식 2 (원본 2) — 이름표 배경색은 원본 데이터(style 속성) -->
+            <li>
+              <a href="#">
+                <em class="news-label" style="background-color: #d0e0f5">
+                  한국관광공사
+                </em>
+                <strong>
+                  대한민국 관광사진전 시선너머 BEYOND THE FRAME : YOUR NEXT
+                  KOREA
+                </strong>
+                <span class="news-date">2026. 12. 1.</span>
+              </a>
+            </li>
+            <!-- 소식 3 (원본 3) — 이름표 배경색은 원본 데이터(style 속성) -->
+            <li>
+              <a href="#">
+                <em class="news-label" style="background-color: #d0e0f5">
+                  제주관광공사
+                </em>
+                <strong>
+                  겨울 제주, 바다가 크리스마스 축제장으로 변신한다
+                </strong>
+                <span class="news-date">2026. 12. 4.</span>
+              </a>
+            </li>
+          </ul>
+          <!-- 더보기: 축제·이벤트와 같은 부품 (.more-view, components.css) -->
+          <a href="#" class="more-view" aria-label="여행소식 더보기">
+            더보기
+            <span class="icon-pg-chevron-md rt">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M19 9L12 16L5 9"
+                  stroke="#3D3D43"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </a>
+        </section>
+      </main>
+
+      <!-- footer (2026-12-09 원본 구조 기준, docs/reference/footer.md 참고)
+           - 위: 관련 링크 4칸 / 아래: 로고·주소·바로가기·SNS·약관 링크·인증 마크
+           - 여닫는 레이어(실시간 상담, 관광정보·유관기관 목록)는 처음엔 숨김 → JS 단계에서 is-open -->
+      <footer class="footer">
+        <!-- 관련 링크 4칸 (원본 .footer_related) -->
+        <div class="footer-related">
+          <ul class="related-list">
+            <li class="related-item">
+              <a href="#" class="related-link tour-call">
+                <span
+                  >관광안내
+                  <img src="assets/images/foot_logo_1330.png" alt="1330"
+                /></span>
+                <span
+                  >지역번호
+                  <img src="assets/images/foot_logo_120.png" alt="+120"
+                /></span>
+              </a>
+              <!-- 실시간 상담 레이어 (원본 .layer-talk-menu, 처음엔 숨김) -->
+              <div class="talk-layer">
+                <h2>실시간 문자채팅 관광안내</h2>
+                <button type="button" class="layer-close" aria-label="닫기">
+                  <img src="assets/icons/guide_close24.svg" alt="" />
+                </button>
+                <div class="talk-item">
+                  <a href="#">
+                    <img
+                      src="assets/images/phone.png"
+                      alt="1330 인터넷 전화를 클릭하세요."
+                    />
+                    <p>
+                      인터넷 무료전화 열기
+                      <span>(WiFi 연결시 무료/ 데이터 소비)</span>
+                    </p>
+                  </a>
+                </div>
+                <div class="talk-item">
+                  <a href="#">
+                    <img
+                      src="assets/images/ttalk.png"
+                      alt="관광공사 웹채팅으로 상담하시려면 버튼을 클릭하세요."
+                    />
+                    <p>
+                      바로 채팅창 열기 <span>(바로실행 /다운로드 불필요)</span>
+                    </p>
+                  </a>
+                </div>
+                <div class="talk-item">
+                  <a href="#">
+                    <img
+                      src="assets/images/kakao.png"
+                      alt="카카오톡으로 상담하시려면 버튼을 클릭하세요."
+                    />
+                    <p>
+                      카카오톡 메신저앱 열기
+                      <span>(해당앱이 설치되어 있어야 함)</span>
+                    </p>
+                  </a>
+                </div>
+                <h2>지자체 관광불편신고</h2>
+                <div class="talk-item">
+                  <a href="#">
+                    <img
+                      src="assets/images/img_report_120.png"
+                      alt="지역번호 +120"
+                    />
+                    <p>관광불편신고 안내 <span>(안내페이지 바로가기)</span></p>
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="related-item">
+              <a href="#" class="related-link">
+                관광정보 수정/신규요청
+                <span class="related-icon"
+                  ><img src="assets/icons/pencil20.svg" alt=""
+                /></span>
+              </a>
+            </li>
+            <li class="related-item">
+              <button type="button" class="related-link">
+                관광정보
+                <span class="related-icon"
+                  ><img src="assets/icons/guide_plus24.svg" alt=""
+                /></span>
+              </button>
+              <!-- 화면 전체를 덮는 목록 창 (원본 .related_detail, 처음엔 숨김 → JS 단계에서 is-open) -->
+              <div class="related-layer">
+                <div class="related-inner">
+                  <strong>관광정보</strong>
+                  <ul>
+                    <li><a href="#">오디(Odii)</a></li>
+                    <li><a href="#">여행가이드북</a></li>
+                    <li><a href="#">베니키아</a></li>
+                    <li><a href="#">고캠핑</a></li>
+                    <li><a href="#">두루누비</a></li>
+                    <li><a href="#">관광불편신고센터</a></li>
+                    <li><a href="#">공공 와이파이</a></li>
+                    <li><a href="#">템플스테이</a></li>
+                    <li><a href="#">국가유산 유유자적</a></li>
+                    <li><a href="#">세이프스테이</a></li>
+                    <li><a href="#">관광두레</a></li>
+                    <li><a href="#">포토코리아</a></li>
+                    <li><a href="#">한국관광 데이터랩</a></li>
+                    <li><a href="#">한국관광산업포털</a></li>
+                    <li><a href="#">한국관광 콘텐츠랩</a></li>
+                    <li><a href="#">대한민국 관광기념품 공모전·박람회</a></li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="layer-close"
+                    aria-label="관광정보 닫기"
+                  >
+                    <img src="assets/icons/guide_close24.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </li>
+            <li class="related-item">
+              <button type="button" class="related-link">
+                유관기관
+                <span class="related-icon"
+                  ><img src="assets/icons/guide_plus24.svg" alt=""
+                /></span>
+              </button>
+              <!-- 화면 전체를 덮는 목록 창 (원본 .related_detail, 처음엔 숨김 → JS 단계에서 is-open) -->
+              <div class="related-layer">
+                <div class="related-inner">
+                  <strong>유관기관</strong>
+                  <ul>
+                    <li><a href="#">외교부 해외안전여행</a></li>
+                    <li><a href="#">대한민국의 아름다운영토 독도</a></li>
+                    <li><a href="#">한국농어촌공사 웰촌</a></li>
+                    <li><a href="#">남도여행길잡이</a></li>
+                    <li><a href="#">한국관광공사 MICE 정보시스템</a></li>
+                    <li><a href="#">국립현대미술관</a></li>
+                    <li><a href="#">경기관광플랫폼</a></li>
+                    <li><a href="#">제주관광공사</a></li>
+                    <li><a href="#">부산관광공사</a></li>
+                    <li><a href="#">인천관광공사</a></li>
+                    <li><a href="#">서울관광재단</a></li>
+                    <li><a href="#">한국철도공사</a></li>
+                    <li><a href="#">국립중앙박물관</a></li>
+                    <li><a href="#">문화체육관광부</a></li>
+                    <li><a href="#">한국산림복지진흥원</a></li>
+                    <li><a href="#">한국방문의해위원회</a></li>
+                    <li><a href="#">지역문화통합정보시스템</a></li>
+                    <li><a href="#">인문 360°</a></li>
+                    <li><a href="#">한국도로공사</a></li>
+                    <li><a href="#">국가보훈부 현충시설정보서비스</a></li>
+                  </ul>
+                  <button
+                    type="button"
+                    class="layer-close"
+                    aria-label="유관기관 닫기"
+                  >
+                    <img src="assets/icons/guide_close24.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 회사 정보 (원본 .footer_wrap) -->
+        <div class="footer-wrap">
+          <div class="footer-inner">
+            <div class="footer-top">
+              <a href="#" class="footer-logo">
+                <img
+                  src="assets/images/foot_logo_korea_tourism.png"
+                  alt="한국관광공사"
+                />
+              </a>
+            </div>
+            <div class="footer-info">
+              <div class="footer-addr">
+                <address>(26464) 강원특별자치도 원주시 세계로 10</address>
+                <ul>
+                  <li>
+                    <span>대표전화</span> 033-738-3000 (유료, 평일 09시~18시)
+                  </li>
+                  <li><span>사업자등록번호</span> 202-81-50707</li>
+                  <li><span>통신판매업신고</span> 제2009-서울중구-1234호</li>
+                </ul>
+              </div>
+              <div class="footer-links">
+                <a href="#" class="direction-link">
+                  이용 가이드
+                  <span
+                    ><img src="assets/icons/guide_chevron_dw24.svg" alt=""
+                  /></span>
+                </a>
+                <a href="#" class="direction-link">
+                  찾아오시는 길
+                  <span
+                    ><img src="assets/icons/guide_chevron_dw24.svg" alt=""
+                  /></span>
+                </a>
+                <ul class="sns-list">
+                  <li>
+                    <a href="#" aria-label="대한민국 구석구석 블로그 새창 열림"
+                      ><img src="assets/icons/sns_naverblog24.svg" alt=""
+                    /></a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      aria-label="대한민국 구석구석 페이스북 새창 열림"
+                      ><img src="assets/icons/sns_facebook24.svg" alt=""
+                    /></a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      aria-label="대한민국 구석구석 카카오 스토리 새창 열림"
+                      ><img src="assets/icons/sns_kakaostory24.svg" alt=""
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="#" aria-label="대한민국 구석구석 엑스 새창 열림"
+                      ><img src="assets/icons/sns_x24.svg" alt=""
+                    /></a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      aria-label="대한민국 구석구석 인스타그램 새창 열림"
+                      ><img src="assets/icons/sns_instagram24.svg" alt=""
+                    /></a>
+                  </li>
+                  <li>
+                    <a
+                      href="#"
+                      aria-label="대한민국 구석구석 네이버밴드 새창 열림"
+                      ><img src="assets/icons/sns_naverband24.svg" alt=""
+                    /></a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <nav class="fnb">
+                <ul class="fnb-list">
+                  <li><a href="#" class="fnb-emphasis">개인정보처리방침</a></li>
+                  <li><a href="#">이용약관</a></li>
+                  <li><a href="#">위치기반서비스 이용약관</a></li>
+                  <li><a href="#">개인위치정보 처리방침</a></li>
+                  <li><a href="#">저작권정책</a></li>
+                  <li><a href="#">고객서비스헌장</a></li>
+                  <li><a href="#">전자우편무단수집거부</a></li>
+                  <li><a href="#">자주 묻는 질문</a></li>
+                  <li><a href="#">사이트맵</a></li>
+                </ul>
+                <ul class="cert-list">
+                  <li>
+                    <a href="#"
+                      ><img
+                        src="assets/images/foot_logo_tourapi.png"
+                        alt="TourAPI 4.0"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><img
+                        src="assets/images/foot_logo_waweb.png"
+                        alt="(사)한국장애인단체총연합회 한국웹접근성인증평가원 웹 접근성 우수사이트 인증마크(WA인증마크)"
+                    /></a>
+                  </li>
+                  <li>
+                    <a href="#"
+                      ><img
+                        src="assets/images/foot_logo_ministry_culture.png"
+                        alt="문화체육관광부"
+                    /></a>
+                  </li>
+                </ul>
+              </nav>
+              <p class="copyright">&copy; 한국관광공사</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- modal -->
+    <div class="modal">
+      <div class="modal-inner">
+        <strong>안녕하세요!</strong>
+        <p>
+          UIUX를 공부하고 있는 학생입니다. 대한민국 구석구석 사이트를 클론코딩
+          하고 있습니다. 이 페이지는 스터디용으로만 제작했음을 알려드립니다.
+          문제 발생 시 즉각 조치할테니 아래로 연락주세요. 감사합니다.
+        </p>
+        <a href="mailto:joona0306@gmail.com">이메일 보내기</a>
+        <button class="modal-close">닫기</button>
+      </div>
+    </div>
+  </body>
+</html>
