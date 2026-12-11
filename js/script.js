@@ -1,11 +1,21 @@
-// 요소 선택하기
 const languageWrap = document.querySelector(".language-wrap");
-// console.log(languageWrap);
 const languageBtn = languageWrap.querySelector("button");
-// console.log(languageBtn);
+const languageLayer = languageWrap.querySelector(".language-layer");
+// console.log(languageLayer);
 
-languageBtn.addEventListener("click", function () {
-  console.log("언어선택 버튼 클릭했습니다!");
+languageBtn.addEventListener("click", () => {
+  let isOpen = languageWrap.classList.toggle("is-open");
+  console.log(isOpen);
+  languageBtn.setAttribute("aria-expanded", isOpen);
+});
+
+// 바깥을 누르면 닫기
+document.addEventListener("click", (e) => {
+  // 누른 곳이 언어 선택 상자 안이 아니면
+  if (!languageWrap.contains(e.target)) {
+    languageWrap.classList.remove("is-open");
+    languageBtn.setAttribute("aria-expanded", false);
+  }
 });
 
 // 스터디 알림 모달
