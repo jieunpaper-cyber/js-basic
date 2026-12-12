@@ -1,0 +1,1931 @@
+{
+  "version": 2,
+  "started_at": "2026-11-25T09:16:00+09:00",
+  "updated_at": "2026-12-10T03:54:09.255Z",
+  "plan": {
+    "goal": "대한민국 구석구석 메인 페이지 클론코딩으로 HTML·CSS·JS 익히기",
+    "kind": "goal",
+    "answers": {
+      "time": "하루 4시간",
+      "deadline": "2~3주 (2026-12-10 기준)",
+      "next": "React · Next.js · 반응형 · Tailwind CSS",
+      "career": "UIUX"
+    },
+    "recommended": [],
+    "diagnosis": "flex·position·CSS 변수·transition 맛보기 사용, flex-wrap·@media·clamp·@keyframes 없음 → W11 시작 (학생 계획 4단계와 맞춤)",
+    "made_at": "2026-12-10",
+    "note": "계획 바꾸기 2026-12-10: UIUX 중심·2주(하루 4시간). 서버·DB·로그인·운영 건너뜀, JS 기초 J1~J7을 구현 단계에 넣음(J6 뺌, J3·J4 줄임). 다음 과정: React·Next.js·반응형·Tailwind · 학습자: 여유가 생기면 뺀 것(J3·J4 나머지 영역, J6, 사용성 테스트 늘리기)을 다시 요청하기로 함 · 2026-12-10 학습자 요청: 1주차에도 JS를 매일 함 — 하루 기획·디자인 2시간 + JS 2시간, J1·J2·J3·J4를 1주차로 당김"
+  },
+  "foundations": {
+    "checked": [
+      "11",
+      "12",
+      "12.5",
+      "J0",
+      "devtools-css"
+    ],
+    "lessons": [],
+    "weak": [
+      "원본 값 그대로 쓰기 (보이는 차이는 값이 아니라 원인을 찾아 고치기)",
+      "사양 하지 말 것 — 되돌릴 수 없는 동작 앞에서 멈추는 조건",
+      "서버가 최종 판정 — 같은 사람의 중복 반응은 서버 고유 제약으로 막기(화면 연타 막기와 다름)",
+      "AI 사용 기록 셋째 칸(한 줄씩 설명할 수 있나)을 직접 답하기"
+    ]
+  },
+  "current": 0,
+  "projects": [
+    {
+      "kind": "clone",
+      "scale": "small",
+      "domain": "content",
+      "domains_extra": [],
+      "team": false,
+      "name": null,
+      "repo": ".",
+      "notion": null,
+      "start": {
+        "at": "plan-reverse",
+        "skipped": [
+          "plan-pick"
+        ],
+        "made": [
+          "78에서 만든 화면: . (index.html · css/ · js/)"
+        ]
+      },
+      "stage": "1 기획",
+      "step": "plan-data",
+      "artifacts": {
+        "prd": "docs/prd.md",
+        "adr": [],
+        "reverse": "docs/reverse.md",
+        "data_model": null,
+        "design_md": null,
+        "figma": null,
+        "claude_md": "CLAUDE.md",
+        "ops_log": null,
+        "case_study": null
+      },
+      "reference": {
+        "url": "https://korean.visitkorea.or.kr/main/main.do",
+        "name": "대한민국 구석구석 (메인 페이지)",
+        "terms": "이용약관 확인 2026-12-10: 자동 수집·자동 접근 금지 조항 없음. 제11조 ⑤ 저작권 침해 금지 → 사진·글·로고는 가져오지 않음. 저작권정책 페이지는 JS 새 창이라 본문 확인 못 함. 기사 사진에 공공누리 안내 있음(유형은 사진마다 확인)",
+        "checked_with": "chrome",
+        "pages": [
+          {
+            "name": "메인",
+            "url": "/main/main.do",
+            "areas": [
+              "머리글",
+              "히어로",
+              "빠른 메뉴",
+              "AI 기사 요약",
+              "홍보 배너 1",
+              "여행 코스 추천",
+              "색다른 주제",
+              "축제·공연·행사",
+              "이벤트",
+              "홍보 배너 2",
+              "여행 소식",
+              "푸터"
+            ]
+          },
+          {
+            "name": "여행기사 상세",
+            "url": "/detail/rem_detail.do?cotid=…",
+            "areas": [
+              "제목·좋아요 수·조회수·즐겨찾기·공유",
+              "본문",
+              "댓글(입력·사진·목록·더보기)",
+              "댓글 신고 팝업"
+            ]
+          }
+        ],
+        "flows": [
+          {
+            "name": "기사 보고 반응하기",
+            "steps": [
+              {
+                "screen": "메인",
+                "action": "카드 바로가기 누르기(javascript 링크)",
+                "url": "/main/main.do",
+                "states": []
+              },
+              {
+                "screen": "여행기사 상세",
+                "action": "좋아요·즐겨찾기·공유",
+                "url": "/detail/rem_detail.do?cotid=…",
+                "states": [
+                  "좋아요 수 16",
+                  "조회수 378 (2026-12-10 관찰)"
+                ],
+                "login": true
+              },
+              {
+                "screen": "여행기사 상세",
+                "action": "댓글 쓰기(사진 첨부 가능)",
+                "url": "/detail/rem_detail.do?cotid=…",
+                "states": [
+                  "댓글 17건"
+                ],
+                "login": true
+              }
+            ],
+            "status": "안 함",
+            "gaps": [
+              "좋아요는 로그인 없이 기록됨(작업 AI 관찰 2026-12-10)",
+              "즐겨찾기·댓글 등록은 로그인 팝업"
+            ]
+          },
+          {
+            "name": "댓글 신고",
+            "steps": [
+              {
+                "screen": "여행기사 상세 댓글",
+                "action": "댓글의 신고 버튼",
+                "url": "/detail/rem_detail.do?cotid=…",
+                "states": []
+              },
+              {
+                "screen": "댓글/답글 신고 팝업",
+                "action": "사유 고르기(욕설 또는 타인 비방, 스팸·도용 또는 저작권 위배, 포르노 또는 음란물, 아동 학대 …) → 신고",
+                "url": "(팝업)",
+                "states": [],
+                "login": true
+              }
+            ],
+            "status": "안 함",
+            "gaps": [
+              "신고 버튼에서 바로 로그인 팝업 — 신고 뒤 상태는 확인 못 함",
+              "사유 6개(기타+입력칸) 페이지 코드로 확인"
+            ]
+          }
+        ],
+        "map": [
+          {
+            "area": "머리글",
+            "layout": "가로 flex (로고 · 메뉴 · 유틸)",
+            "moving": "하위 메뉴, 언어 선택",
+            "status": "덜 됨",
+            "gaps": [
+              "간격(gap·padding) 원본 비교 보류",
+              "스크롤 시 배경 0.75 투명(down 클래스)은 JS 단계"
+            ]
+          },
+          {
+            "area": "히어로",
+            "layout": "사진 카드 슬라이드",
+            "moving": "Swiper 슬라이드",
+            "status": "덜 됨",
+            "gaps": [
+              "카드 3장 가로 배치 보류(Swiper)"
+            ]
+          },
+          {
+            "area": "빠른 메뉴",
+            "layout": "아이콘 9개 가로",
+            "moving": "Swiper",
+            "status": "덜 됨",
+            "gaps": [
+              "원본과 나란히 비교 전"
+            ]
+          },
+          {
+            "area": "AI 기사 요약",
+            "layout": "제목 줄 + 카드 가로 슬라이드",
+            "moving": "Swiper, 안내 말풍선",
+            "status": "덜 됨",
+            "gaps": [
+              "이전·다음 버튼 위 3.5px·양 끝 1px 차이 (학생 결정으로 보류)",
+              "점 페이지 표시 없음 (점은 Swiper가 만듦)",
+              "바로가기 굵기 500(원본 700) — 글꼴 연결 정리 때",
+              "카드 사이 24px·가운데 정렬·flex-shrink 0은 Swiper 연결 때"
+            ]
+          },
+          {
+            "area": "홍보 배너 1",
+            "layout": "화면 전체 폭 160 띠 + 1280 상자(양옆 그림·가운데 글)",
+            "moving": "Swiper 자동 재생·숫자 페이지·일시정지",
+            "status": "덜 됨",
+            "gaps": [
+              "배경·글자색은 style 속성 직접 — 데이터 연결은 나중에",
+              "원본 문구·그림 사용(저작권) — 학생 결정 대기"
+            ]
+          },
+          {
+            "area": "여행 코스 추천",
+            "layout": "1280 상자 + 가운데 카드 410×547 (사진·그라데이션 제목·좋아요) + 버튼·점 묶음",
+            "moving": "Swiper 3D 카드 효과·loop·점·이전/다음",
+            "status": "덜 됨",
+            "gaps": [
+              "HTML 복사 슬라이드 12장·점 12개 → JS 단계에서 자동 생성·점 6개 (학생 결정 2026-12-02)"
+            ]
+          },
+          {
+            "area": "색다른 주제",
+            "layout": "화면 전체 배경(위 435 그라데이션)+제목 · 아치 카드 302×410 ×16 · 1280 상자 숫자·진행 막대+버튼",
+            "moving": "Swiper slidesPerView auto·gap 24·centered·loop·progressbar",
+            "status": "덜 됨",
+            "gaps": []
+          },
+          {
+            "area": "축제·공연·행사",
+            "layout": "HTML·CSS 완성 (study-plan 2026-12-09) (원본 .ongoing_event)",
+            "moving": "Swiper",
+            "status": "덜 됨",
+            "gaps": [
+              "JS 동작(2부)"
+            ]
+          },
+          {
+            "area": "이벤트",
+            "layout": "HTML·CSS 완성 (study-plan 2026-12-09) (원본 .main_event)",
+            "moving": "Swiper",
+            "status": "덜 됨",
+            "gaps": [
+              "JS 동작(2부)"
+            ]
+          },
+          {
+            "area": "홍보 배너 2",
+            "layout": "HTML·CSS 완성 (study-plan 2026-12-09) (원본 .promo_banner)",
+            "moving": "",
+            "status": "덜 됨",
+            "gaps": [
+              "JS 동작(2부)"
+            ]
+          },
+          {
+            "area": "여행 소식",
+            "layout": "HTML·CSS 완성 (study-plan 2026-12-09) (원본 .travel_news)",
+            "moving": "",
+            "status": "덜 됨",
+            "gaps": [
+              "JS 동작(2부)"
+            ]
+          },
+          {
+            "area": "푸터",
+            "layout": "HTML·CSS 완성 (study-plan 2026-12-09)",
+            "moving": "",
+            "status": "덜 됨",
+            "gaps": [
+              "JS 동작(2부)"
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "id": "plan-pick",
+          "stage": "1 기획",
+          "status": "skipped",
+          "why": "앞에서 건너뜀 — 원본·프로젝트는 2026-11-25에 이미 정함"
+        },
+        {
+          "id": "plan-reverse",
+          "stage": "1 기획",
+          "status": "done",
+          "criteria_count": 7,
+          "learned": true,
+          "spec_checked": true,
+          "hints": 0,
+          "attempts": 3,
+          "answer_seen": false,
+          "feedback": [
+            "2026-12-10 사양 봐 줘: docs/specs/plan-reverse.md 파일 없음 — 아직 안 씀",
+            "사양 점검 (2026-12-10): 7칸 통과. 보완 2: 로그인 상태면 멈추고 알리기, 로그인 안내 결과 1개는 학습자가 직접 눌러 대조. 정본을 Notion 대신 docs/reverse.md로 둔 것은 학습자 결정(Notion 공간 없음)",
+            "사양 139줄 확인 (2026-12-10): 로그인 상태로 보이면 멈추고 알리기 추가 ✅. 보완 힌트: 판단이 안 될 때도 멈추나, 무엇을 근거로 알리나",
+            "시도 1 (2026-12-10): 근거 검사 통과, 신고 사유 6개·라디오 하나·setLike·신고 로그인 팝업은 튜터가 원본에서 다시 확인해 맞음. 보완: ① 작업 AI가 좋아요를 실제로 기록함(사양 하지 말 것 위반) — 사고 기록·사양 보완 ② 결정 칸 19개 비어 있음(2·3·8절) ③ AI 사용 기록 3칸 없음",
+            "시도 2 (2026-12-10, 커밋 9821f85): 완료 기준 7줄 모두 ✅ — 결정 19칸 채움(2절 운영자 문제, 3절 포함 5·제외 7, 8절 통지 한다), 사양 140줄 사고 방지 규칙. 남은 🔧: AI 사용 기록 3칸이 \"학습자 확인 필요\"로 남음",
+            "시도 3 (2026-12-10): AI 사용 기록 채움 → 완료. 이해 질문: 2번(통지 없는 삭제의 문제) 답이 한 일 설명에 그침, 3번 중복 좋아요를 화면 쪽 연타 막기로만 답함 → 서버 판정 보충"
+          ],
+          "ai_log": "역설계 초안·사양 보완 줄·결정 후보를 맡김 / 좋아요 되돌림 지시, 19칸 직접 고름, 8절 통지 규칙을 삭제 뒤 알림으로 다듬음 / 읽고 확인함",
+          "criteria": [
+            "핵심 흐름 2개(기사 보고 반응하기 · 댓글 신고)가 단계마다 화면·누르는 곳·주소·상태로 적힘",
+            "문제 정의(추정)에 근거가 붙음",
+            "기능 목록",
+            "정책·규칙 3개 이상(근거 붙음)",
+            "화면 → 데이터 표",
+            "디자인 값(색·글자·간격·모서리)과 반복 부품 목록 — docs/reference/·css/tokens.css 활용",
+            "근거 없는 추정 0개"
+          ],
+          "done_at": "2026-12-10"
+        },
+        {
+          "id": "plan-scope",
+          "stage": "1 기획",
+          "status": "done",
+          "criteria_count": 7,
+          "learned": true,
+          "spec_checked": false,
+          "hints": 0,
+          "attempts": 3,
+          "answer_seen": true,
+          "feedback": [
+            "2026-12-10 학습자 요청(그냥 써 줘)으로 튜터가 사양 docs/specs/plan-scope.md 작성 — 답 본 것으로 기록",
+            "시도 1 (2026-12-10): 6칸·근거 링크·목표 숫자+가드레일·안 할 것 4묶음·2주·도메인 흐름 하는/안 하는 것 ✅. 보완: ① 계획 변경(서버 없음)과 어긋남 — 흐름1 ③ 서버 고유 제약, ⑤·신고 ① 로그인한 사람, 안 할 것에 서버·DB·실제 로그인과 그 한계 없음 ② AI 사용 기록 3칸 없음",
+            "시도 2 (2026-12-10, c611a89·c01b15a): 완료 기준 7줄 모두 ✅ — 가짜 로그인·운영자 모드·localStorage로 맞추고 안 할 것 ⑤에 서버 없음의 한계를 적음. 남은 🔧: AI 사용 기록 셋째 칸이 또 비어 있음(2번째)",
+            "시도 3 (c4e9003): AI 사용 기록 셋째 칸 예 3줄 → 완료. 이해 질문 2개는 답 없음(통과 조건 아님)"
+          ],
+          "ai_log": "사양·PRD 초안·계획 변경 반영을 맡김 / 지표·항소·가짜 로그인·운영자 모드·localStorage 직접 고름, 한도 3일→2주 / 예",
+          "criteria": [
+            "1쪽에 6칸(문제, 사용자, 목표 숫자, 핵심 흐름, 안 할 것, 시간 한도)",
+            "문제에 근거 링크(docs/reverse.md 2절)",
+            "목표 숫자가 측정 가능(무엇을 · 어디서 · 언제 재나)하고, 나빠지면 안 되는 지표 1개",
+            "핵심 흐름 이름이 역설계와 같고(기사 보고 반응하기 · 댓글 신고) 흐름마다 확인할 수 있는 완료 기준",
+            "안 할 것 3개 이상(까닭 포함) — 역설계 3절에서 뺀 기능 포함",
+            "시간 한도(주 단위)",
+            "콘텐츠 도메인 핵심 흐름(작성 → 피드·검색 → 반응·알림, 신고 → 통지 → 항소) 중 이번에 하는 것과 안 하는 것이 적힘"
+          ],
+          "done_at": "2026-12-10"
+        },
+        {
+          "id": "js-j1j2",
+          "stage": "3 구현",
+          "title": "J1·J2 머리글 여닫기 (classList·이벤트·querySelectorAll·aria-expanded) — 힌트 방식",
+          "status": "todo",
+          "criteria_count": 3
+        },
+        {
+          "id": "plan-data",
+          "stage": "1 기획",
+          "title": "화면 상태 정리 — JSON 데이터 모양 + 상태 전이도 (DB·ERD 대신)",
+          "status": "doing",
+          "learned": true,
+          "spec_checked": false,
+          "hints": 0,
+          "attempts": 0,
+          "answer_seen": false,
+          "feedback": [],
+          "ai_log": "",
+          "criteria": [
+            "PRD 흐름 2개의 화면에 보이는 정보가 모두 어느 데이터(JSON 키 또는 localStorage 키)에서 오는지 표로 매핑됨",
+            "데이터 모양: 기사·댓글·신고·알림의 JSON 예시(키 이름·자료형), 하나를 콕 집는 id와 누구 것인지 적는 키(작성자) · 서로 가리키는 키(댓글 → 기사 id)",
+            "상태 전이도(mermaid): 댓글의 모든 상태 · 바뀌는 때 · 누가 바꾸나(작성자·신고자·운영자) · 되돌릴 수 없는 전이 표시",
+            "콘텐츠 도메인 데이터 모델 초안(posts·comments·reactions·reports·moderation_actions·notifications)에서 쓰는 것과 뺀 것(까닭)"
+          ]
+        },
+        {
+          "id": "js-j3j4",
+          "stage": "3 구현",
+          "title": "J3·J4 슬라이드 동작 — 히어로 정지/재생 + 한 영역 (2주 일정으로 줄임)",
+          "status": "todo",
+          "criteria_count": 3
+        },
+        {
+          "id": "design-flow",
+          "stage": "2 디자인",
+          "status": "todo",
+          "criteria_count": 5
+        },
+        {
+          "id": "design-system",
+          "stage": "2 디자인",
+          "status": "todo",
+          "criteria_count": 5
+        },
+        {
+          "id": "js-j5-detail",
+          "stage": "3 구현",
+          "title": "J5 여행기사 상세 화면 + 댓글을 JSON 데이터로 그리기 (fetch·배열·템플릿 문자열)",
+          "status": "todo",
+          "criteria_count": 4
+        },
+        {
+          "id": "flow-like",
+          "stage": "3 구현",
+          "title": "흐름 1 좋아요 — localStorage로 유지",
+          "status": "todo",
+          "criteria_count": 4
+        },
+        {
+          "id": "flow-report",
+          "stage": "3 구현",
+          "title": "흐름 2 신고 → 삭제 → 알림 — 상태 전이도 화살표로만 바뀜",
+          "status": "todo",
+          "criteria_count": 5
+        },
+        {
+          "id": "design-test",
+          "stage": "2 디자인",
+          "title": "사용성 테스트 — 완성 화면으로 1명 (2주 일정으로 줄임)",
+          "status": "todo",
+          "criteria_count": 4
+        },
+        {
+          "id": "js-j7",
+          "stage": "3 구현",
+          "title": "J7 마무리 — 키보드만으로 써 보기·기본 점검",
+          "status": "todo",
+          "criteria_count": 3
+        },
+        {
+          "id": "deploy-first",
+          "stage": "4 배포",
+          "title": "정적 사이트 첫 배포 (GitHub Pages 등)",
+          "status": "todo",
+          "criteria_count": 4
+        },
+        {
+          "id": "retro",
+          "stage": "6 회고",
+          "status": "todo",
+          "criteria_count": 5
+        },
+        {
+          "id": "impl-setup",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — UIUX 과정에 비해 과함 (npm 빌드·lint)"
+        },
+        {
+          "id": "impl-db",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — 서버 없음"
+        },
+        {
+          "id": "impl-auth",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — 로그인은 화면용 켜기/끄기로 대신"
+        },
+        {
+          "id": "impl-flow",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — flow-like·flow-report(화면 JS)로 대신"
+        },
+        {
+          "id": "content-report",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — 서버 신고 처리 대신 flow-report"
+        },
+        {
+          "id": "content-notify",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — 알림 폭주 막기는 서버 필요"
+        },
+        {
+          "id": "ops-users",
+          "stage": "5 운영",
+          "status": "skipped",
+          "why": "원하지 않음"
+        },
+        {
+          "id": "ops-metric",
+          "stage": "5 운영",
+          "status": "skipped",
+          "why": "원하지 않음"
+        },
+        {
+          "id": "js-j6",
+          "stage": "3 구현",
+          "status": "skipped",
+          "why": "원하지 않음 — 2주 일정으로 맨 위로 버튼 뺌"
+        }
+      ],
+      "flows": [
+        {
+          "name": "기사 보고 반응하기",
+          "designed": false,
+          "built": false,
+          "tested": false
+        },
+        {
+          "name": "댓글 신고",
+          "designed": false,
+          "built": false,
+          "tested": false
+        }
+      ],
+      "tests": [
+        {
+          "name": "content-report-appeal",
+          "passed": null,
+          "skipped": "원하지 않음 — 서버 없음, flow-report에서 화면 상태 전이로 대신 확인"
+        },
+        {
+          "name": "content-notify-flood",
+          "passed": null,
+          "skipped": "원하지 않음"
+        }
+      ],
+      "deploys": {
+        "preview": false,
+        "production": null,
+        "server": false,
+        "rollback_practiced": false
+      },
+      "ops": {
+        "users": 0,
+        "metrics": [],
+        "incidents": []
+      },
+      "dod": {
+        "done": 14,
+        "total": 63,
+        "skipped": [
+          {
+            "item": "impl-setup",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "impl-db",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "impl-auth",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "impl-flow",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "content-report",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "content-notify",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "ops-users",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "ops-metric",
+            "why": "원하지 않음"
+          },
+          {
+            "item": "js-j6",
+            "why": "원하지 않음"
+          }
+        ]
+      },
+      "done_at": null,
+      "schedule": {
+        "per_day": "4시간 = 기획·디자인 2시간 + JS 2시간",
+        "week1": {
+          "plan_design": [
+            "plan-scope",
+            "plan-data",
+            "design-flow",
+            "design-system"
+          ],
+          "js": [
+            "js-j1j2",
+            "js-j3j4"
+          ]
+        },
+        "week2": {
+          "js_and_build": [
+            "js-j5-detail",
+            "flow-like",
+            "flow-report",
+            "js-j7"
+          ],
+          "finish": [
+            "design-test",
+            "deploy-first",
+            "retro"
+          ]
+        },
+        "order": "2026-12-11부터 하루 순서: JS 2시간 먼저 → 기획·디자인 2시간 (학습자 결정)"
+      }
+    }
+  ],
+  "reviews": [
+    {
+      "date": "2026-11-26",
+      "topics": [
+        "Fixed 크기 flex: 0 0",
+        "line-height 상속(숫자 비율 vs px)"
+      ],
+      "score": "2/2"
+    }
+  ],
+  "v1": {
+    "part": 2,
+    "range": {
+      "from": 11,
+      "to": 21
+    },
+    "current": {
+      "unit": "J1",
+      "mission": "J1-1",
+      "part": 2,
+      "note": "2026-12-09 2부 시작. J0 확인만 하고 통과. 원본 언어 선택: .language_wrap에 active 토글, 바깥 클릭·포커스 아웃 시 닫힘(common_new.js)"
+    },
+    "units": [
+      {
+        "no": 11,
+        "title": "W11. Flexbox ② 늘이기·줄이기·줄바꿈",
+        "learned": true,
+        "missions": [
+          {
+            "id": "W11-1",
+            "title": "AI 영역 배경과 제목 줄 (Hug·Fixed)",
+            "area": "AI 기사 요약",
+            "criteria": [
+              ".ai-digest: 위 안쪽 여백 87px (원본 측정)",
+              ".ai-digest 배경 두 겹: assets/images/bg_ai_digest.png 반복 없이 위치 calc(50% + 290px) 0 + linear-gradient(180deg, #E9F0FE 0%, rgba(242, 246, 255, 0.6) 123.06%) (원본 측정)",
+              ".title-wrap: 너비 1280px(var(--layout-max)) 가운데, display: flex, 세로 가운데, gap 12px (원본 측정)",
+              "h3: 26px · 줄 간격 130% · 자간 -0.02em · 굵기 400 · #29292c, strong 굵기 800 — 토큰 사용 (원본 측정)",
+              "h3는 Hug(flex 설정 없음), 정보 버튼은 Fixed: flex: 0 0 20px + 높이 20px, 안의 svg가 버튼 크기에 맞음 (원본 측정 20×20)",
+              "원본 닮음: 1280px 이상 화면에서 제목 줄이 가운데 1280px 상자 왼쪽에서 시작하고, 버튼이 제목 바로 오른쪽 12px 자리에 있음"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-25",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-25): 배경·여백·제목 글자·간격 원본과 같음. 보완: 버튼 Fixed를 width 대신 flex: 0 0 20px로, 설명 말풍선이 화면에 보여 제목 줄 높이 128px(원본 33.8px)",
+              "시도 2 (2026-11-25): 모두 통과. 버튼 flex-shrink 0, 제목 줄 높이 33.8px로 원본과 같음"
+            ]
+          },
+          {
+            "id": "W11-2",
+            "title": "AI 카드 칸 고정 크기와 카드 상자",
+            "area": "AI 기사 요약",
+            "criteria": [
+              ".sw-ai .swiper-wrapper: display: flex (원본 Swiper CSS와 같음)",
+              ".sw-ai .swiper-slide: Fixed 410px 너비 — flex: 0 0 410px, 높이 376px (원본 측정·원본 CSS 41rem·37.6rem)",
+              ".cont: 높이 100%, 안쪽 여백 위 52px · 좌우 36px · 아래 0 (원본 측정)",
+              ".cont: 흰 배경, 모서리 20px, 그림자 0 0 20px #D0DBF0, position: relative, overflow: hidden (원본 측정)",
+              "흰색은 토큰(--color-white), 반복 값은 토큰 또는 영역 변수 사용",
+              "원본 닮음: 1864px 창에서 카드 칸 410 × 376, 카드 3장이 가로 한 줄로 나란히 (카드 사이 간격 24px는 Swiper 설정이라 제외)"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-25",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-25): 카드 칸 410×376·카드 상자 값 원본과 같음. 보완: .swiper-slide를 width 대신 flex: 0 0 410px로 (지금은 flex-shrink 1, 사진 원래 크기 덕분에 우연히 안 줄어듦)",
+              "학생 결정: 기준 2(슬라이드 flex-shrink 0)는 Swiper CSS가 정하는 값이라 Swiper 연결 때 확인 — 보류로 두고 완료 처리"
+            ]
+          },
+          {
+            "id": "W11-3",
+            "title": "AI 카드 이름표·제목 줄·동그란 사진",
+            "area": "AI 기사 요약",
+            "criteria": [
+              "이름표 em: position absolute, 카드 왼쪽 36px · 위 0, flex로 세로 가운데, gap 4px, 좌우 안쪽 여백 8px, 높이 32px (원본 측정)",
+              "이름표 글자: 14px · 굵기 700 · 흰색 · 기울임 없음(font-style: normal), 배경 #236CF6, 모서리 아래 두 곳만 4px (원본 측정)",
+              "이름표 아이콘 span: Fixed flex: 0 0 16px + 높이 16px (원본 측정 16×16)",
+              "제목 칸 .tit: flex로 세로 가운데, 높이 52px, 왼쪽 바깥 여백 68px (원본 측정)",
+              "제목 strong: 20px · 줄 간격 26px · 굵기 600 · 자간 -0.05em · #236CF6, 2줄 넘으면 말줄임(-webkit-line-clamp: 2) (원본 측정)",
+              "동그란 사진 .thumbs: position absolute, 왼쪽 36px · 위 52px, 52×52, 원형, overflow hidden / img 100%·100%·object-fit: cover (원본 측정)",
+              "#236CF6은 두 곳에서 반복 → 토큰으로 (tokens.css에 추가)",
+              "원본 닮음: 카드 왼쪽 위 기준 이름표(36, 0) · 사진(36, 52) · 제목 칸(104, 52) 자리, 3번째 카드 긴 제목이 2줄에서 말줄임"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-25",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-25): 이름표·아이콘 Fixed·제목 칸·사진·말줄임 통과. 보완: 제목 strong 줄 간격 26px 빠짐(상속 32px → 글자 높이 64, 위로 6px 삐져나옴), #236CF6 토큰 미추가",
+              "시도 2 (2026-11-25): 모두 통과. --lh-title(1.3)로 26px, --color-primary-50 토큰 추가해 두 곳에 사용"
+            ]
+          }
+        ]
+      },
+      {
+        "no": 12,
+        "title": "W12. position",
+        "learned": true,
+        "missions": [
+          {
+            "id": "W12-1",
+            "title": "AI 카드 요약글과 바로가기 (bottom 기준 배치)",
+            "area": "AI 기사 요약",
+            "criteria": [
+              "요약 p: 위 바깥 여백 20px, 위 안쪽 여백 17px, 윗줄 1px solid #E9E9F4 (원본 측정)",
+              "요약 p 글자: 16px · 줄 간격 24px · 자간 -0.02em · #58585F, 토큰 사용 (원본 측정 -0.32px → -0.02em)",
+              "요약 p: 6줄 넘으면 말줄임(-webkit-line-clamp: 6), 글자 칸 높이 144px (원본 측정·원본 CSS 14.4rem)",
+              "바로가기 a: position absolute, 카드 왼쪽 36px · 아래 36px (bottom으로) (원본 측정)",
+              "바로가기 a: flex 세로 가운데, 높이 32px, 좌우 안쪽 여백 12px, 14px · 굵기 700 · #29292c, 배경 #F3F3FA, 알약 모양 모서리 (원본 측정)",
+              "원본 닮음: 카드 왼쪽 위 기준 요약 p (36, 124)·높이 162, 바로가기는 카드 아래에서 36px 위·왼쪽 36px"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-26",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-26): 요약 p 전부 통과(content-box로 162, 줄 간격 24), 바로가기 위치 bottom 36·폭 72.4 원본과 같음. 보완: 바로가기 display flex+세로 가운데 대신 span line-height로 맞춤, font-weight 500(원본 700) — 굵어 보이는 건 글꼴 파일 차이(Variable vs 정적)",
+              "시도 2 (2026-11-26): flex + align-items center로 위아래 5.5px씩 가운데. 학생 결정: 굵기 500은 글꼴 파일 문제를 알고 유지 — 글꼴 연결 정리 때 700으로 (보류)"
+            ]
+          },
+          {
+            "id": "W12-2",
+            "title": "머리글을 화면 위에 고정 (fixed · z-index)",
+            "area": "머리글",
+            "criteria": [
+              ".header: position fixed, 위 0 · 왼쪽 0 · 오른쪽 0 (원본 측정)",
+              ".header: z-index 110 — --z-header 토큰 값을 원본 측정값으로 (지금 토큰 100)",
+              ".header 배경 흰색(--color-white), 높이 90px(--header-height) (원본 측정)",
+              "본문 첫 묶음에 위 바깥 여백 90px(헤더 높이만큼, --header-height) — 원본 .main_cont_wrap margin-top 90px (원본 측정)",
+              "히어로 영역(.hero-sec)에 위 바깥 여백 162px — 원본 .main_showcase_area margin-top 16.2rem(162px). 부모 90px와 마진 상쇄돼 히어로 시작 위치 162px (원본 측정, 2026-11-26 추가)",
+              "하위 메뉴·언어 선택 레이어가 고정 뒤에도 헤더 아래 같은 자리에 열림",
+              "원본 닮음: 스크롤해도 헤더가 화면 맨 위 0에 그대로, 히어로·AI 카드가 헤더 아래로 지나감(헤더가 위에 보임), 처음 화면에서 히어로가 헤더에 가려지지 않음"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-26",
+            "hints": 0,
+            "attempts": 3,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-26): fixed·위치·스크롤 고정·히어로 162(마진 상쇄 이해)·레이어 자리·그림자 원본과 같음. .main 90px는 지웠지만 상쇄로 화면 같음(통과). 보완: z-index 110·높이 90·흰색을 숫자로 씀 — --z-header 토큰을 110으로 고치고 --z-header·--header-height·--color-white 사용",
+              "시도 2: --z-header 110·--color-white 통과, 높이 90px 남음",
+              "시도 3: --header-height 사용, 모두 통과. 학생 메모: 헤더 높이·z-index를 꼭 토큰으로 둘지 고민 중"
+            ]
+          },
+          {
+            "id": "W12-3",
+            "title": "AI 슬라이드 이전·다음 버튼 (absolute 안의 absolute)",
+            "area": "AI 기사 요약",
+            "criteria": [
+              ".sw-ai: 위 안쪽 여백 37px · 아래 86px (원본 측정·작성값 3.7rem 8.6rem), position relative (원본은 Swiper CSS가 줌)",
+              ".page-btn: position absolute, 너비 1280px, 위 226px, 가운데 (원본 작성값 left 50% + transform translateX(-50%)), z-index 5 (원본 측정)",
+              ".swiper-button-prev / next: position absolute, 위 0, 왼쪽 -19px / 오른쪽 -19px, 40×40 (원본 측정)",
+              "버튼 button: 40×40 원형, 흰 배경, 1px solid #949499, flex 가운데 정렬 (원본 측정)",
+              "아이콘: 16×16 칸, svg 14×14, 선 #3D3D43 · 2.5px(--stroke-slide-nav), 이전 rotate(90deg) / 다음 rotate(-90deg) (원본 측정)",
+              "원본 닮음: 슬라이드(.sw-ai) 왼쪽 위 기준 버튼 묶음 위 226px, 이전 버튼이 1280 상자 왼쪽 끝에서 19px 바깥, 다음 버튼이 오른쪽 끝에서 19px 바깥, 화살표 방향 ← →"
+            ],
+            "status": "done",
+            "optional": false,
+            "done_at": "2026-11-30",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "학생 결정 (2026-11-30): 버튼 위치 차이(위 3.5px·양 끝 1px)는 그대로 두고 완료 — 보류",
+              "시도 1 (2026-11-30, 보조 브라우저 1920px): 슬라이드 여백·relative, 버튼 모양·아이콘·회전·z-index 5 통과. 보완: top 50%·translate(-50%,-50%)로 가운데 계산 → 버튼 위 229.5(원본 226), 양 끝 -20(원본 -19). 원본 값(.page-btn top 226, 버튼 top 0 · left/right -19, translate 없이)으로"
+            ]
+          }
+        ]
+      },
+      {
+        "no": 12.5,
+        "title": "화면 완성 (학생 요청 2026-11-30: W13 전에 남은 영역부터 — 선택 미션)",
+        "learned": true,
+        "missions": [
+          {
+            "id": "S-1",
+            "title": "홍보 배너 1 클래스 이름 붙이기",
+            "area": "홍보 배너 1",
+            "criteria": [
+              "section·Swiper 구조(swiper > swiper-wrapper > swiper-slide)·링크·왼쪽/오른쪽 그림·글 묶음·페이지 표시(swiper-pagination, -current, -total)·일시정지 묶음/버튼/멈춤·재생 아이콘에 클래스",
+              "왼쪽 그림과 오른쪽 그림을 구분할 수 있는 이름",
+              "케밥 케이스(소문자·숫자·-)",
+              "히어로와 같은 역할인 곳(page-btn, rolling, icon-pg-play, stop, play)은 같은 이름을 다시 씀"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-11-30",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 2 (2026-11-30): page-btn > swiper-pagination + rolling > icon-pg-play > stop/play 히어로와 같은 이름으로 복구 → 통과. 링크 a는 클래스 없이 부모 선택자로 잡기로(학생 선택). 학생이 Swiper 직접 연결(js/swPromoBanner.js, fraction), 슬라이드 4장으로 늘림",
+              "시도 1: promo-banner·sw-promo-banner·banner-img/right·cont 통과. page-btn·rolling 빠짐, a 클래스 없음",
+              "남은 주의: css/swiper.css(데모 CSS)가 모든 .swiper에 적용됨 · 원본 문구·그림 사용(저작권) 학생 결정 대기"
+            ]
+          },
+          {
+            "id": "S-2",
+            "title": "홍보 배너 1 상자와 왼쪽·오른쪽 그림 배치",
+            "area": "홍보 배너 1",
+            "criteria": [
+              "영역 위 바깥 여백 72px (🟢🟡)",
+              "링크 a: 최대 너비 1280(--layout-max)·가운데·높이 160·position relative·flex 가로·세로 가운데 (🟡🟢)",
+              "그림 칸: absolute 왼쪽 0·위 0, 최대 너비 24.5%, 높이 100%, inline-block / 오른쪽 그림: 오른쪽 0·왼쪽 auto (🟡🟢)",
+              "img: 100% × 100%, object-fit cover (🟡🟢)",
+              "슬라이드 4장 배경색 #F7F4EF·#1A1519·#4AADFF·#FFC53D (🟢 2026-11-30 측정, 데이터 대신 지금은 직접 — 학생 요청)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-11-30",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-30, 라이브 서버 1920px): 영역 mt 72, a 1280×160 flex·relative, 그림 칸 313.6×160 양 끝(왼쪽 312.5·오른쪽 1278.9), cover, 배경색 4장 style 속성(원본 방식) → 통과. a에 width 100% 추가(swiper.css의 slide flex 때문에 필요)",
+              "2026-11-30 학생 요청: 데이터는 나중에, 지금은 화면대로 색까지 모두 → 배경색을 S-2에 넣음"
+            ]
+          },
+          {
+            "id": "S-3",
+            "title": "홍보 배너 1 글자 (제목·설명·색)",
+            "area": "홍보 배너 1",
+            "criteria": [
+              "cont: 좌우 안쪽 여백 30%, 가운데 정렬 (🟡)",
+              "제목: block, 28px, 800, 줄 간격 120%(--lh-tight), 자간 -0.02em(--ls-base) (🟡🟢)",
+              "설명: 위 여백 8px(--space-2), 18px, 700, 120%, -0.02em (🟡🟢)",
+              "슬라이드별 제목·설명 색 (🟢 promo-banner.md 표)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-11-30",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-11-30, 코드 확인): cont 영역 범위로 잡음(AI .cont와 분리), padding 0 30%, 제목 28/800/1.2/-0.02em block, 설명 mt 8/18/700/1.2/-0.02em, 슬라이드별 style 색 → 통과. 보완 완료(2026-12-01): 816 색 #000, 자간 var(--ls-base)"
+            ]
+          },
+          {
+            "id": "S-4",
+            "title": "홍보 배너 1 페이지 표시·일시정지",
+            "area": "홍보 배너 1",
+            "criteria": [
+              "page-btn: absolute 아래 0, 너비 1280, 가운데(left 50% + translateX(-50%)), z-index 5, flex 오른쪽 끝, gap 2px (🟡🟢)",
+              "swiper-pagination: 높이·줄 간격 24px, 좌우 8px, 배경 rgba(0,0,0,.5), 12px 700 #D6D6E2, gap 3px, 현재 번호 #fff (🟡🟢)",
+              "rolling: 높이 24, 배경 rgba(0,0,0,.5), 좌우 8px, flex / 아이콘 칸 12×12, svg #fff, play 숨김 (🟡)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-12-01",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "보완 (2026-12-01): 숫자 칸 display flex → gap 3px 적용 (원본 display flex 측정)",
+              "시도 1 (2026-12-01, Playwright 라이브 서버 1338px): page-btn 1280 상자 아래 끝·오른쪽 끝, 숫자 24px·12/700·#d6d6e2·현재 #fff, rolling 28×24, 아이콘 12×12, play 숨김 → 통과. 보완: .swiper-pagination이 display block이라 gap 3px이 적용 안 됨(원본 display 측정 필요 — 원본이 자동 브라우저를 막음) · rolling padding 8px → --space-2 · rgba(0,0,0,.5) 두 번 반복 → 영역 변수 후보. 학생이 JS로 정지/재생 구현(style.display 방식, autoplay.running/stop/start) — 동작 확인: 클릭 시 stop none/play block, 다시 클릭 시 반대"
+            ]
+          },
+          {
+            "id": "S-5",
+            "title": "여행 코스 추천 클래스 이름 붙이기",
+            "area": "여행 코스 추천",
+            "criteria": [
+              "section·제목·슬라이드 상자(wrap)·Swiper 구조(swiper > swiper-wrapper > swiper-slide)·링크·사진 칸·제목 묶음·좋아요 버튼·버튼 묶음(page-btn)·이전/다음·점 페이지 표시에 클래스",
+              "이전·다음 버튼은 AI 영역과 같은 이름을 다시 씀(swiper-button-prev/next, btn-pg-icon-full-xs, icon-pg-chevron-xs, lt/rt)",
+              "케밥 케이스(소문자·숫자·-)",
+              "다른 영역에도 있는 이름(cont, img 등)은 영역 선택자로 범위를 나눌 수 있게"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-12-02",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 2 (2026-12-02): healing-img·tit·icon-pg-heart-lg, 이전 칸 swiper-button-prev로 수정, btn-pg-icon-full-xs·icon-pg-chevron-xs lt/rt(AI와 같은 이름) → 통과. a는 클래스 없이 부모 선택자(홍보 배너와 같은 방식). pagination el은 범위 없이 써도 Swiper가 자기 안의 것을 골라 동작함(라이브 서버 확인: 점 6개) — 범위 붙이기는 선택",
+              "진행 중 (2026-12-01 끝): healing-travel·container·sw-healing-travel·swiper-slide·page-btn·swiper-pagination 붙임. 카드 안쪽(a·span·div·strong·button) 아직. 다음 시간 확인: 이전 버튼 칸도 swiper-button-next로 되어 있음(prevEl과 안 맞음) · js/swHealingTravel.js pagination el이 .swiper-pagination만이라 문서의 첫 번째(히어로) 것을 잡음 · 이미지 1~6 학생 저장 완료"
+            ]
+          },
+          {
+            "id": "S-6",
+            "title": "여행 코스 영역·제목·카드 상자",
+            "area": "여행 코스 추천",
+            "criteria": [
+              "영역: 최대 1280·가운데, 위 안쪽 72, relative (🟡🟢)",
+              "h3: 26px 400 · --lh-title · --ls-base · --color-text, 아래 안쪽 32(--space-8), strong 800 (🟢)",
+              "container: 가운데 정렬, relative, overflow hidden (🟡)",
+              "카드 410×547, a: block·높이 100%·relative·overflow hidden·모서리 16·왼쪽 정렬, 사진 칸 block 100%, img cover (🟡🟢)",
+              "Swiper가 넣는 width 인라인은 slidesPerView 옵션 문제 — 원본 옵션 참고(course.md)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-12-02",
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-02, 라이브 서버 1920px): 영역 1280·pt 72·홍보배너 바로 아래(0), h3 26/400/33.8/-0.52/#29292c/pb 32, strong 800, container 가운데·hidden, 카드 410×547, a 모서리 16·hidden, img cover → 통과. 새 토큰 --fs-section 26px 추가. 보완: .healing-img img 규칙이 비어 있고 css/swiper.css(전체 적용)에 기대고 있음. Swiper: 원본 cardsEffect 값 적용 → 카드 위치 원본과 px 단위 같음. 학생 결정: HTML에 직접 복사한 슬라이드 6장(→12장)과 점 6개 만들기는 JS 단계에서. 하트 svg path는 Claude가 임의로 넣었던 것 → 원본 path로 교체(2026-12-02)"
+            ]
+          },
+          {
+            "id": "S-7",
+            "title": "여행 코스 카드 제목 그라데이션·좋아요 버튼",
+            "area": "여행 코스 추천",
+            "criteria": [
+              "tit: absolute 왼쪽 0·아래 0, 100%×174, linear-gradient + --base-rgb 변수(style 속성) (🟡🟢)",
+              "카드 제목: absolute 왼·오 32 아래 25, 20px 700 lh 28 -0.02em #fff, 2줄 말줄임 keep-all (🟡🟢)",
+              "좋아요: absolute 위 12 오른쪽 12, 24×24, z-index 5 (🟢)",
+              "좋아요 svg 선 두께 1.8px (원본 CSS가 svg 속성 1.6을 덮어씀) (🟢)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-12-03",
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": true,
+            "feedback": [
+              "시도 2 (2026-12-03, 라이브 서버): 카드 제목 346×56, 왼·오 32, 아래 25, 2줄 말줄임(clamp 2, max-height 56), keep-all 상속, -0.4px → 원본과 같음, 통과. 굵기 600(원본 700)은 학생이 인지 — 글꼴 연결 정리 때(보류)",
+              "진행 중 (2026-12-02 끝): tit 배치 통과, 하트 선 1.8px 통과. 남은 것: 카드 제목 굵기 500→700, 2줄 말줄임",
+              "2026-12-02 학생 요청으로 Claude가 작성: .tit 그라데이션(css/style.css, 원본 작성값) + 카드 12장 .tit에 style=\"--base-rgb\" → 라이브 서버 Computed가 원본과 같음. 남은 학생 몫: 카드 제목 굵기 700(지금 500)·2줄 말줄임, 하트 선 1.8px"
+            ]
+          },
+          {
+            "id": "S-8",
+            "title": "여행 코스 이전·다음 버튼·점",
+            "area": "여행 코스 추천",
+            "criteria": [
+              "page-btn: inline-flex 세로 가운데, 높이 36, 좌우 안쪽 88, 위 바깥 24, relative (🟡🟢)",
+              "이전 absolute 왼쪽 0 위 0 / 다음 오른쪽 0 위 0, 버튼 모양은 AI 영역과 같음 (🟢)",
+              "점 묶음 flex gap 8 static, 지금 점 16×8 #3D3D43 / 나머지 8×8 #8E8E8E, 모서리 50px (🟢)"
+            ],
+            "status": "done",
+            "optional": true,
+            "done_at": "2026-12-03",
+            "hints": 2,
+            "attempts": 3,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-03): 값은 맞음. Swiper CSS가 넣는 버튼 margin-top -22px · 점 margin 0 4px 때문에 원본과 다름",
+              "시도 2 (2026-12-03): Swiper svg fill: currentColor로 모든 이전·다음 아이콘 안이 채워짐 → 공통 규칙 fill: none",
+              "시도 3 (2026-12-03): 통과. 버튼·점 margin 0, 점 간격 8, 아이콘 채움 없음, 영역 높이 744.8 원본과 같음. 보완: 버튼 top: auto → 2px 내려감(원본 top 0)",
+              "보완 (2026-12-03): 이전·다음 top: 0 → 버튼 위치 원본과 같음(묶음 위 0, 점 14). 원본 작성값은 bottom: 4px + top: auto(결과 같음)"
+            ]
+          },
+          {
+            "id": "S-9",
+            "title": "색다른 주제 클래스 이름 붙이기",
+            "area": "색다른 주제",
+            "criteria": [
+              "영역·배경·제목·Swiper 구조(swiper > swiper-wrapper > swiper-slide ×16)·카드 안(사진 칸·글자 칸)·버튼 묶음·이전/다음·숫자 칸·진행 막대에 kebab-case 이름",
+              "Swiper 클래스(swiper, swiper-wrapper, swiper-slide, swiper-button-prev/next)는 Swiper 이름 그대로",
+              "이전·다음 버튼 안쪽(button·span)은 여행 코스와 같은 이름을 다시 씀",
+              "기준: docs/reference/theme.md (2026-12-03 원본 측정)"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "feedback": [
+              "2026-12-03: 학생 요청(\"클래스네임 네가 붙여줘\")으로 Claude가 붙임. trend-travel · bg · swiper sw-trend-travel · trend-img · tit · page-btn · btn-pg-icon-full-xs · icon-pg-chevron-xs lt/rt · pagination-progress · pagination-fraction · pagination-progressbar. 그림 16장 모두 불러와짐(라이브 서버)"
+            ],
+            "done_at": "2026-12-03"
+          },
+          {
+            "id": "S-10",
+            "title": "색다른 주제 영역·배경·제목",
+            "area": "색다른 주제",
+            "criteria": [
+              ".trend-travel: relative, 위 바깥 여백 72px, text-align center (원본 측정)",
+              ".bg: absolute 위 0 왼쪽 0, 너비 100%, 높이 435px, z-index 0, 배경 linear-gradient(271.73deg, #AEE5FB -7.24%, #D0E0F5 49.3%, #FFDEF6 105.84%) (원본 측정·작성값)",
+              "h3: 위 안쪽 여백 49px, 26px · 800 · 130% · -0.02em · #29292C — 토큰 사용 (원본 측정)",
+              ".sw-trend-travel: 위 안쪽 여백 133px, z-index 1 (원본 측정)"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-03): 통과. 위 여백 72, 배경 435 그라데이션 화면 전체, h3 26/800/33.8/-0.52/#29292C 위 49, Swiper 위 안쪽 133·z-index 1 (라이브 서버 1386 화면)"
+            ],
+            "done_at": "2026-12-03"
+          },
+          {
+            "id": "S-11",
+            "title": "색다른 주제 아치 카드",
+            "area": "색다른 주제",
+            "criteria": [
+              ".swiper-slide 302×410 (원본 측정·작성값 30.2rem·41rem) — JS slidesPerView auto 필요",
+              "a: block, 높이 100%, relative, overflow hidden, 모서리 500px 500px 0 0, filter drop-shadow(0 0 20px rgba(26,26,26,.08)) (원본 작성값)",
+              ".trend-img: block, 높이 302, overflow hidden; img 100%·cover",
+              ".tit: 높이 108, 배경 #fff, 아래 모서리 8, relative, overflow hidden",
+              "strong: absolute 좌우 24, top 50% + translateY(-50%), 20px·600·30px·-0.02em·#3D3D43, 2줄 말줄임 max-height 60, keep-all"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-04): 슬라이드 302×410·간격 24·아치·drop-shadow·사진 302·글자 칸 108·제목 세로 가운데 통과. 보완: a 너비 297.3(슬라이드가 flex라 줄어듦 → 너비 100%), 제목 색 #29292C → #3D3D43, max-height 60 없음. 참고: 모서리 999px(토큰)도 화면 결과는 500px와 같음(151px로 줄어듦), 줄 간격 30px는 body 1.5 상속으로 우연히 같음",
+              "시도 2 (2026-12-04): 통과. a 302(너비 100%), 제목 254×60 · #3D3D43 · max-height 60 원본과 같음"
+            ],
+            "done_at": "2026-12-04"
+          },
+          {
+            "id": "S-12",
+            "title": "색다른 주제 이전·다음 버튼·숫자·진행 막대",
+            "area": "색다른 주제",
+            "criteria": [
+              ".page-btn: relative, 너비 1280(var(--layout-max)) 가운데, 아래 안쪽 4px",
+              "이전: absolute 오른쪽 44 · 아래 4, 다음: absolute 오른쪽 0 · 아래 4, 32×32 원형 #fff 테두리 1px #949499, margin 0 (Swiper CSS 덮어쓰기)",
+              "아이콘 span 16×16 안에 svg 14×14, 선 #3D3D43 2.5px, svg에 lt 90deg / rt -90deg (2026-12-04 다시 측정)",
+              ".pagination-progress: flex, 세로 가운데, 왼쪽 정렬, gap 12, 높이 29, 위 바깥 29",
+              ".pagination-fraction: flex, 배경 #333, 모서리 100px, 좌우 9px, 15px·700·줄 간격 29px·#8E8E8E; strong #fff 오른쪽 3px; span #D6D6E2 왼쪽 3px",
+              "진행 막대: 120×6, #EAEAEA, 모서리 50px, relative, overflow hidden (Swiper absolute·4px 덮어쓰기), 채움 #474747 모서리 100px",
+              "영역 높이 605 (원본 1920 측정)"
+            ],
+            "status": "done",
+            "done_at": "2026-12-04",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": true,
+            "feedback": [
+              "1차: Swiper 버튼 left·top·margin·44px 덮어쓰기 누락, 배경 #fff, svg 14, 굵기 700, 숫자 칸 자간 normal — 학생 요청으로 정답 공개",
+              "2차: 원본과 나란히 측정 — 버튼·아이콘·막대 위치 일치, 숫자 칸 폭 53 (원본 54.3, 굵기·자간 차이는 글꼴 정리 때)"
+            ]
+          },
+          {
+            "id": "S-13",
+            "title": "축제·공연·행사 클래스 이름 붙이기",
+            "area": "축제·공연·행사",
+            "criteria": [
+              "케밥 케이스, 원본 구조 이름 참고 (docs/reference/festival.md)",
+              "Swiper 구조 클래스: swiper > swiper-wrapper > swiper-slide (12장), swiper-button-prev/next, 진행 막대 swiper-pagination",
+              "색다른 주제와 같은 모양(버튼·숫자·막대)은 같은 클래스 이름 다시 쓰기"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "feedback": [
+              "학생 요청으로 Claude 작성: ongoing-event, more-view, icon-pg-chevron-md rt, sw-ongoing-event, event-img, date, 버튼·숫자·막대는 색다른 주제 이름 그대로"
+            ],
+            "done_at": "2026-12-04"
+          },
+          {
+            "id": "S-14",
+            "title": "축제·공연·행사 영역·제목·더보기",
+            "area": "축제·공연·행사",
+            "criteria": [
+              ".ongoing-event: 최대 1280 가운데, relative, 위 바깥 72 · 위 안쪽 72, 위 테두리 1px #E9E9F4",
+              "h3: 26px·400·130%·-0.02em·#29292C, 아래 안쪽 32; strong 800",
+              ".more-view: absolute 오른쪽 0 · 위 77, flex 세로 가운데 gap 4, 18px·700·줄 간격 24·#717171",
+              "더보기 아이콘: 20×20, 선 #71717C 2.3px, svg -90deg"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-07): 영역 여백·테두리·제목 크기/굵기/줄 간격·더보기 위치·아이콘 크기 통과. 보완: h3 letter-spacing에 --lh-base(1.5, 단위 없음 → 무효) → body에서 -0.32px 물려받음 (원본 -0.52 = --ls-base), 더보기 자간 normal, 아이콘 선 #71717C (currentColor는 #717171). 굵기 600은 글꼴 정리 때",
+              "시도 2 (2026-12-07): 통과. 제목 자간 -0.52px, 더보기 자간 normal·너비 70.7, 아이콘 선 #71717C 원본과 같음. 남은 것: 글자색까지 #71717C로 바뀜 (원본 글자 #717171 · 선 #71717C) — 색 두 줄 맞바꾸기"
+            ],
+            "done_at": "2026-12-07"
+          },
+          {
+            "id": "S-15",
+            "title": "축제·공연·행사 카드 (사진·제목·날짜)",
+            "area": "축제·공연·행사",
+            "criteria": [
+              ".swiper-slide 너비 302 (CSS) — 높이는 내용으로 491",
+              "a: block, relative",
+              ".event-img: block, 높이 426, 모서리 6, overflow hidden; img 100%·cover",
+              "strong: block, 위 13 · 아래 8, 20px·600·140%·-0.02em·#29292C, 한 줄 말줄임",
+              ".date: block, 16px·400·줄 간격 1·-0.02em·#58585F",
+              "JS: centeredSlides 없음 (원본) → 첫 카드 x 0, 두 번째 x 326"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": true,
+            "feedback": [
+              "2026-12-07 카드 위치 정답 공개(학생 요청): centeredSlides 지우기 → 첫 카드 x 489 → 0. a 너비 100% 필요 (298.2·301로 줄어든 카드 있음)",
+              "2026-12-07 정렬·말줄임 정답 공개(학생 요청): swiper.css 데모 .swiper-slide text-align center 상속 → 슬라이드에 text-align left, strong은 nowrap+overflow+ellipsis",
+              "시도 1 (2026-12-07): 통과. 카드 x 0·326·652·978, a 302×491, 사진 302×426 모서리 6, 제목 20px·600·28px·-0.4px·왼쪽·한 줄 말줄임, 날짜 16px·#58585F 원본과 같음"
+            ],
+            "done_at": "2026-12-07"
+          },
+          {
+            "id": "S-16",
+            "title": "축제·공연·행사 이전·다음 버튼·숫자·진행 막대",
+            "area": "축제·공연·행사",
+            "criteria": [
+              ".sw-ongoing-event: position static (Swiper relative 덮어쓰기) → 버튼 기준이 .ongoing-event",
+              "이전: absolute 오른쪽 44 · 아래 0, 다음: 오른쪽 0 · 아래 0, top·left auto, margin 0, 32×32 (Swiper 값 덮어쓰기)",
+              "버튼·아이콘·숫자·막대 모양은 색다른 주제와 같음 (선택자 묶기 가능)",
+              ".pagination-progress: 위 바깥 29, 높이 29 → 영역 높이 687.8"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": true,
+            "feedback": [
+              "시도 1 (2026-12-07): static·영역 높이 687.8·버튼 x·모양·아이콘·숫자·막대 줄 y 통과, S-14 더보기 색 보완 완료. 보완: 버튼 bottom 4(색다른 주제 값 복사) → 원본 0 (y 651.8 vs 655.8), 숫자 칸 자간 --ls-base → normal (폭 53.1 vs 54.3, 막대 x 65.1 vs 66.3)",
+              "2026-12-07 정답 공개(학생 요청): 버튼 bottom 0, 숫자 칸 letter-spacing normal",
+              "시도 2 (2026-12-07): 통과. 버튼 y 655.8, 숫자 칸 54.3, 막대 x 66.3, 영역 687.8 — 원본과 숫자·확대 화면 모두 같음. 축제·공연·행사 영역 완성"
+            ],
+            "done_at": "2026-12-07"
+          },
+          {
+            "id": "S-17",
+            "title": "이벤트 클래스 이름 + 빈 선택자",
+            "area": "이벤트",
+            "criteria": [
+              "학생 요청으로 Claude 작성: main-event, sw-main-event, event-img, em.is-winner, date, more-view, 버튼·숫자·막대는 축제와 같은 이름",
+              "style.css에 빈 선택자 미리 작성"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "done_at": "2026-12-07",
+            "feedback": [
+              "학생 요청으로 Claude 작성"
+            ]
+          },
+          {
+            "id": "S-18",
+            "title": "이벤트 영역·제목·더보기",
+            "area": "이벤트",
+            "criteria": [
+              ".main-event: 최대 1304 가운데, relative, 위 바깥 72 · 테두리 1px #E9E9F4 · 위 안쪽 72",
+              "h3: 좌우 바깥 12, 26px·800·130%·-0.02em·#29292C",
+              ".more-view: 위치만 (absolute 오른쪽 12 · 위 77) — 모양은 components.css",
+              "영역 높이는 카드·페이지 표시까지 끝나야 603.8",
+              "리팩토링 후: 이벤트 카드는 components.css .card-boxed/.card-badge 빈 선택자를 채우고, 사진 높이는 .sw-main-event .swiper-slide { --card-img-h: 302px }"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": true,
+            "feedback": [
+              "시도 1 (2026-12-07): 영역 1304·위 72·테두리·relative, h3 x 12·26px·800·색, 더보기 x 1221.3·y 78 원본과 같음. 남은 것: h3 줄 간격(--lh-title)·자간(--ls-base) 없음 → 높이 39 (원본 33.8), 자간 -0.32 (원본 -0.52). max-width 1304 숫자 그대로(한 곳만 써서 OK). 이벤트 Swiper JS 아직 없음",
+              "2026-12-07 정답 공개(학생 요청): h3 line-height var(--lh-title), letter-spacing var(--ls-base)",
+              "2026-12-07 커밋 6546693 확인: h3 line-height가 --lh-tight(1.2 → 31.2px)로 들어감. 원본은 --lh-title(1.3 → 33.8px) — 다음 시간 확인",
+              "2026-12-08 코드 확인: h3 line-height --lh-title로 고침 (라이브 서버 꺼져 있어 화면 측정은 다음 확인 때)",
+              "시도 2 (2026-12-08): 통과. 제목 높이 33.8 원본과 같음"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-19",
+            "title": "이벤트 Swiper 연결 + 슬라이드 상자 + 사진 높이",
+            "area": "이벤트",
+            "criteria": [
+              "js/swMainEvent.js: slidesPerView 4, spaceBetween 24, loop true, pagination progressbar, navigation (학생 JS)",
+              ".sw-main-event: position static, 안쪽 여백 위 32 · 좌우 12 → 카드 x 12·338·664·990, y 138.8",
+              ".sw-main-event .swiper-slide { --card-img-h: 302px }"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-08): 통과. Swiper 연결, static, 카드 x 12·338·664·990 y 138.8, 사진 302 원본과 같음. 슬라이드 높이 367(원본 407)은 다음 미션 카드 상자 높이"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-20",
+            "title": "이벤트 흰 상자 카드 + 이름표",
+            "area": "이벤트",
+            "criteria": [
+              ".card-boxed: 높이 407, 배경 #fff, 모서리 6, filter drop-shadow(0 0 5px rgba(26,26,26,.08)), hover .2",
+              ".card-boxed .card-img: 모서리 위만 6 (원본은 img에 6 6 0 0)",
+              ".card-boxed .card-title/.card-date: 좌우 안쪽 20",
+              ".card-badge: absolute 왼쪽 0 아래 0, inline-flex, 높이 24, 좌우 6, 모서리 0 3px 0 0, 14px·700·24px, #fff, 배경 --color-blue-400; .is-winner 배경 --color-gray-70"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 3,
+            "answer_seen": true,
+            "feedback": [
+              "시도 1 (2026-12-08): 영역 603.8, 카드 302×407 흰 배경·모서리·그림자, 이름표 y 416.8·색, 글 좌우 20 원본과 같음(확대 화면도 같음). 보완: 이름표 자간 normal (폭 47.3 vs 48.3, 당첨자 74.6 vs 76.5). 구조: style.css에 긴 영역 선택자로 씀 → components.css 빈 선택자(.card-boxed, .card-badge)로 옮기기 권장, 토큰(--color-blue-400, --color-gray-70) 사용",
+              "시도 2 (2026-12-08): 이벤트는 원본과 같아짐(이름표 48.3·76.5, 토큰 사용). 그러나 .card-img/.card-title/.card-date를 .card-boxed 없이 써서 축제 카드가 바뀜: 사진 아래 모서리 0(원래 6), 제목·날짜 왼쪽 20. 아직 style.css에 있음(components.css 빈 선택자 그대로)",
+              "2026-12-08 정답 공개(학생 요청): components.css 빈 선택자에 옮기고 .card-boxed 안으로 한정, style.css 규칙 삭제",
+              "시도 3 (2026-12-08): 통과. components.css .card-boxed/.card-badge로 옮김. 축제 카드 원래대로(사진 모서리 6, 제목·날짜 x 0), 이벤트 원본과 같음(이름표 48.3·76.5, 제목 y 453.8 pl 20)"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-21",
+            "title": "이벤트 이전·다음 버튼 위치",
+            "area": "이벤트",
+            "criteria": [
+              ".sw-main-event .swiper-button-prev: absolute, right 56, bottom 0, left·top auto, margin 0, 32×32 → x 1216 y 571.8",
+              ".swiper-button-next: right 12, bottom 0 → x 1260",
+              "숫자·막대는 부품으로 이미 원본과 같음 (x 12 y 574.8)"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1: left·top auto 빠져 Swiper top 50%·left 4px가 이김 (이전 x 4, y 302.4). 시도 2 (2026-12-08): 통과. 버튼 1216·1260 y 571.8, svg 14, 숫자·막대, 영역 603.8 — 숫자·확대 화면 모두 원본과 같음. 이벤트 영역 완성"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-22",
+            "title": "홍보 배너 2 측정 + HTML + 클래스 + 빈 선택자",
+            "area": "홍보 배너 2",
+            "criteria": [
+              "학생 요청으로 Claude 작성: promo-banner-box, sw-promo-banner-box, banner-img, cont, page-btn, rolling, icon-pg-play"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "done_at": "2026-12-08",
+            "feedback": [
+              "학생 요청으로 Claude 작성"
+            ]
+          },
+          {
+            "id": "S-23",
+            "title": "홍보 배너 2 영역·배너 상자·그림·글",
+            "area": "홍보 배너 2",
+            "criteria": [
+              ".promo-banner-box: 최대 1280 가운데, 위 바깥 72 (--space-section)",
+              "a: flex, 높이 160, relative, 모서리 6 (--radius-md), 넘침 숨김",
+              ".banner-img: absolute 오른쪽 200 · 위 0, 314×160; img 100%·cover",
+              ".cont: absolute 왼쪽 200 · 오른쪽 604, top 50% + translateY(-50%)",
+              "strong: block 24px·800·120%·-0.02em; p: 위 9, 18px·400·130%·-0.02em",
+              "JS(학생): slidesPerView 1, spaceBetween 12, loop, autoplay 3000, bullets"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": true,
+            "feedback": [
+              "시도 1 (2026-12-08): 영역 1280·위 72, 모서리 6·넘침 숨김, 그림 314×160·right 200, cont left 200·right 604·세로 가운데, 제목·설명 글자 값(줄 간격 토큰 1.2·1.3 정확) 맞음. 문제: a 너비 0 — 슬라이드가 flex(swiper.css)라 a가 내용만큼 줄어드는데 안의 내용이 모두 absolute → 배너가 안 보임. width 100% (원본 a.full width 100%, display flex) 필요. Swiper JS 아직 없음",
+              "2026-12-08 정답 공개(학생 요청): a에 display flex + width 100%",
+              "시도 2 (2026-12-08): 통과. a 1280×160, 그림 x 766, 글 묶음 200·49.4·476, 제목·설명 위치, 왼쪽 정렬 원본과 같음 (스크린숏도 같음). Swiper JS(Claude 코드, 학생 요청) 연결: 점 7개, 자동 재생. 영역 높이 191(원본 213)은 다음 미션 page-btn"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-24",
+            "title": "홍보 배너 2 점 + 정지/재생 버튼",
+            "area": "홍보 배너 2",
+            "criteria": [
+              ".page-btn: flex 가운데, gap 16, 위 바깥 24, 아래 안쪽 1 → 영역 213",
+              ".swiper-pagination: static, 너비 auto, flex gap 8",
+              "점 8×8 #8E8E8E 원형 opacity 1 margin 0; 활성 16×8 #3D3D43 모서리 50",
+              ".rolling 높이 28; .stop 28×28 흰 원 flex 가운데; 아이콘 16×16; .play 처음 숨김"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 2,
+            "answer_seen": true,
+            "feedback": [
+              "시도 1 (2026-12-08): 영역 213, 점 줄·점·활성 점·정지 원 28 위치 원본과 같음. 보완: .play가 flex로 보임 (> span 규칙 명시도 0,4,1이 .play 0,4,0을 이김), svg y 191(원본 190, 인라인 svg 아래 틈), hover 색 gray-10(#E9E9F4) → 원본 #F3F3FA(--global-gray-05, 2026-12-08 hover 측정)",
+              "2026-12-08 정답 공개(학생 요청): .play 선택자 > span.play로 강화, 안쪽 span inline-flex, --color-gray-05 토큰 + hover",
+              "시도 2 (2026-12-08): 통과. 영역 213, 정지 원 28, svg y 190, 재생 숨김, hover #F3F3FA (원본 hover 측정과 같음), 클릭 시 정지↔재생·aria-label 전환 확인. 홍보 배너 2 완성"
+            ],
+            "done_at": "2026-12-08"
+          },
+          {
+            "id": "S-25",
+            "title": "여행 소식 측정 + HTML + 클래스 + 빈 선택자",
+            "area": "여행 소식",
+            "criteria": [
+              "학생 요청으로 Claude 작성: travel-news, news-list, news-label, news-date, icon-pin-md, more-view(부품)"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "done_at": "2026-12-08",
+            "feedback": [
+              "학생 요청으로 Claude 작성"
+            ]
+          },
+          {
+            "id": "S-26",
+            "title": "여행 소식 영역·제목·더보기·목록 배치",
+            "area": "여행 소식",
+            "criteria": [
+              ".travel-news: 최대 1280 가운데, relative, 위 안쪽 72, 위 바깥·선 없음",
+              "h3: 26px·800·--lh-title·--ls-base",
+              ".more-view: absolute 오른쪽 0 · 위 77",
+              ".news-list: flex gap 24, 위 안쪽 32; li flex 1, relative → 3칸 410.7"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-09): 통과. 위 바깥 0·선 없음·위 안쪽 72, 제목 33.8, 더보기 x 1209.3, 세 칸 0·434.7·869.3 너비 410.7 (flex: 1) 원본과 같음. 학생이 스스로 .section-title 부품을 components.css에 만들고 여행 소식 h3에 적용 (리팩토링 P-3 일부)"
+            ],
+            "done_at": "2026-12-09"
+          },
+          {
+            "id": "S-27",
+            "title": "여행 소식 상자·이름표·제목·날짜·핀·마우스 올림",
+            "area": "여행 소식",
+            "criteria": [
+              "a: block, 높이 255, 안쪽 48·32, align-content flex-end, 배경 #F8F8F8, 넘침 숨김, transition all .3s ease; hover 모서리 20 배경 #EEF2F7",
+              ".news-label: absolute 위 48 왼쪽 32, inline-flex, 높이 24, 좌우 6, 모서리 3, 14px·600·24px·자간 normal",
+              "strong: 20px·600·30px·-0.02em·keep-all, 2줄 말줄임 높이 60",
+              ".news-date: block, 위 바깥 24 · 위 안쪽 26, 위 선 1px #E0E0EA, 16px·줄 간격 1·#58585F",
+              ".icon-pin-md: absolute 오른쪽 20 위 20, 20×20 flex, 선 #71717C"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 1,
+            "answer_seen": false,
+            "feedback": [
+              "시도 1 (2026-12-09): 통과. 영역 392.8, 세 칸 상자·이름표·제목·날짜 위치·글자, hover 모서리 20·#EEF2F7, transition .3s — 숫자·스크린숏 모두 원본과 같음. 작은 차이: 핀 선 굵기 1.4(svg 속성) vs 원본 1.2px(계산값). 여행 소식 완성 = 메인 영역 모두 완성"
+            ],
+            "done_at": "2026-12-09"
+          },
+          {
+            "id": "S-28",
+            "title": "푸터 측정 + HTML + CSS (학생 요청으로 Claude 완성)",
+            "area": "푸터",
+            "criteria": [
+              "원본과 같음: 높이 531, 여행 소식 아래 80, 관련 링크 4칸 320, 로고·주소·바로가기·SNS·약관·인증 마크·저작권 위치, 배경 #F0F0F0",
+              "연습용 배경색 제거(헤더 blueviolet, 푸터 violet)",
+              "레이어(.talk-layer, .related-layer)는 숨김만 — JS 단계에서 is-open"
+            ],
+            "status": "done",
+            "optional": true,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": true,
+            "done_at": "2026-12-09",
+            "feedback": [
+              "학생 요청(JS로 넘어가기 전 남은 부분 완성)으로 Claude 작성, 원본과 숫자·스크린숏 비교 일치"
+            ]
+          },
+          {
+            "id": "S-29",
+            "title": "전체 점검·보완 (학생 요청으로 Claude 작성)",
+            "area": "전체",
+            "criteria": [
+              "히어로 10장(원본 사진)·Swiper 옵션·버튼/숫자/정지 위치·그라데이션·글자 등장",
+              "빠른 메뉴 Swiper(사이 22.75)",
+              "AI 5장(원본 사진)+loop 복사본·Swiper 옵션·점·버튼 위치·말풍선 열린 모양",
+              "헤더 메뉴 위치·아이콘·메가 메뉴(아이콘 11개)·언어 선택 열린 모양·어두운 배경",
+              "푸터 레이어 열린 모양",
+              "사용자 정의 JS는 넣지 않음 → js-start-prompt의 JS 미션 후보"
+            ],
+            "status": "done",
+            "optional": true,
+            "answer_seen": true,
+            "done_at": "2026-12-09",
+            "feedback": [
+              "영역 11개 위치·높이 원본과 같음, Swiper 9개 연결, 깨진 그림 없음"
+            ]
+          }
+        ]
+      },
+      {
+        "no": 13,
+        "title": "W13. Grid",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W13-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W13-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W13-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 14,
+        "title": "W14. 반응형 ① 미디어쿼리·모바일 우선",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W14-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W14-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W14-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 15,
+        "title": "W15. 반응형 ② 유연한 이미지·단위·clamp",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W15-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W15-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W15-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 16,
+        "title": "W16. transition·transform·animation",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W16-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W16-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W16-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 17,
+        "title": "W17. CSS 변수와 코드 정리",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W17-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W17-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W17-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 18,
+        "title": "W18. 퍼블리싱 실습 ① 시안 읽기·토큰·마크업",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W18-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W18-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W18-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 19,
+        "title": "W19. 퍼블리싱 실습 ② 배치와 반응형",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W19-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W19-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W19-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 20,
+        "title": "W20. 퍼블리싱 실습 ③ 움직임·접근성·품질 점검",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W20-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W20-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W20-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      },
+      {
+        "no": 21,
+        "title": "W21. 웹 기초 점검",
+        "learned": false,
+        "missions": [
+          {
+            "id": "W21-1",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W21-2",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          },
+          {
+            "id": "W21-3",
+            "title": "미정",
+            "area": "",
+            "criteria": [],
+            "status": "todo",
+            "optional": false,
+            "done_at": null,
+            "hints": 0,
+            "attempts": 0,
+            "answer_seen": false,
+            "feedback": []
+          }
+        ]
+      }
+    ],
+    "part2": {
+      "started_at": "2026-12-09",
+      "plan": "docs/js-plan.md",
+      "units": [
+        {
+          "no": "J0",
+          "title": "J0. JS 연결, 콘솔 (확인만)",
+          "learned": true,
+          "missions": [
+            {
+              "id": "J0-1",
+              "title": "JS 연결 확인",
+              "area": "전체",
+              "criteria": [
+                "index.html에 script defer로 js/script.js·sw*.js 연결됨",
+                "모달 닫기(querySelector·addEventListener·classList.add) 이미 작성"
+              ],
+              "status": "done",
+              "optional": false,
+              "done_at": "2026-12-09",
+              "hints": 0,
+              "attempts": 0,
+              "answer_seen": false,
+              "feedback": [
+                "1부에서 모달·Swiper JS를 이미 써 봐서 확인만 하고 통과 (학생 요청)"
+              ]
+            }
+          ]
+        },
+        {
+          "no": "J1",
+          "title": "J1. 언어 선택 목록 열고 닫기",
+          "learned": false,
+          "missions": [
+            {
+              "id": "J1-1",
+              "title": "언어 버튼을 누르면 목록 열기/닫기",
+              "area": "헤더 유틸 .language-wrap",
+              "criteria": [
+                "버튼 클릭마다 .language-wrap에 is-open이 붙었다 떨어진다",
+                "열리면 목록이 보이고 화살표가 뒤집힌다(CSS 준비됨)"
+              ],
+              "status": "doing",
+              "optional": false,
+              "done_at": null,
+              "hints": 0,
+              "attempts": 0,
+              "answer_seen": false,
+              "feedback": []
+            },
+            {
+              "id": "J1-2",
+              "title": "바깥을 누르면 닫기",
+              "area": "헤더 유틸 .language-wrap",
+              "criteria": [
+                "목록 바깥 클릭 시 is-open이 떨어진다 (원본: document 클릭 + closest(.language_wrap))"
+              ],
+              "status": "todo",
+              "optional": false,
+              "done_at": null,
+              "hints": 0,
+              "attempts": 0,
+              "answer_seen": false,
+              "feedback": []
+            }
+          ]
+        },
+        {
+          "no": "J2",
+          "title": "J2. 하위 메뉴(메가 메뉴) 열고 닫기",
+          "learned": false,
+          "missions": []
+        },
+        {
+          "no": "J3",
+          "title": "J3. 히어로 슬라이드 (Swiper 이벤트·autoplay 제어)",
+          "learned": false,
+          "missions": []
+        },
+        {
+          "no": "J4",
+          "title": "J4. 다른 슬라이드 영역 (숫자·점 개수, 함수)",
+          "learned": false,
+          "missions": []
+        },
+        {
+          "no": "J5",
+          "title": "J5. 홍보 배너를 데이터로 그리기",
+          "learned": false,
+          "missions": []
+        },
+        {
+          "no": "J6",
+          "title": "J6. 모바일 메뉴, 맨 위로 버튼",
+          "learned": false,
+          "missions": []
+        },
+        {
+          "no": "J7",
+          "title": "J7. 마무리 (코드 정리·접근성)",
+          "learned": false,
+          "missions": []
+        }
+      ]
+    },
+    "refactor": [
+      {
+        "date": "2026-12-07",
+        "by": "Claude (학생 요청)",
+        "what": "css/components.css 생성: .btn-pg-icon-full-xs, .icon-pg-chevron-xs, .pagination-progress/.pagination-fraction/진행 막대, .more-view. 영역 규칙은 위치만 남김. AI·여행 코스 테두리를 div→button으로 옮김(겉모습 같음), 여행 코스 svg 16→14(원본), 회전 span→svg(원본)",
+        "check": "기준값 94개 비교: 의도한 변화 외 차이 없음"
+      },
+      {
+        "date": "2026-12-07",
+        "by": "Claude (학생 요청)",
+        "what": "P-1 토큰(gray-10/30/60/80, blue-400, space-section, radius-md), P-2 --btn-size, P-4 카드 부품 .card/.card-img/.card-title/.card-date/.card-badge/.card-boxed (축제·이벤트 HTML 클래스 변경). P-3은 7단계 직전. 계획: docs/refactor-plan.md",
+        "check": "기준값 83개 비교: 축제·AI·여행 코스·색다른 주제 차이 없음, 이벤트만 카드 모양 적용(의도)"
+      }
+    ],
+    "deploys": [],
+    "diagnosis": "flex·position·CSS 변수·transition 맛보기 사용, flex-wrap·@media·clamp·@keyframes 없음 → W11 시작 (학생 계획 4단계와 맞춤)",
+    "workspace": "."
+  }
+}
