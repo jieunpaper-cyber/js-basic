@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <ul class="season-list">
+      <li class="seadon-item">메뉴-1</li>
+      <li class="seadon-item">메뉴-2</li>
+      <li class="seadon-item">메뉴-3</li>
+    </ul>
+
+    <script>
+      const seasonItems = document.querySelectorAll(".season-item");
+      console.log(seasonItems.length);
+
+      seasonItems.forEach((item, index) => {
+        item.addEventListener("click", () => {
+          console.log(`${index + 1}번째 메뉴를 클릭했습니다!`);
+          //   console.log(index + 1, "번째 메뉴를 클릭했습니다!");
+          //   let num = index + 1;
+          //   let text = "번째 메뉴를 클릭했습니다!";
+          //   console.log(num, text);
+        });
+      });
+    </script>
+  </body>
+</html>
