@@ -315,6 +315,10 @@ button:focus-visible {
   border-radius: 8px;
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
 /* 헤더 오른쪽 유틸리티 메뉴(검색, 언어 등) */
 .header-util {
   position: relative;
@@ -415,7 +419,11 @@ button:focus-visible {
 /* 언어 선택 영역에 is-open 클래스가 있으면 목록을 표시 */
 .language-wrap.is-open .language-layer {
   display: block;
+<<<<<<< HEAD
 } /* 드롭다운 안의 언어 링크 스타일 */
+=======
+}/* 드롭다운 안의 언어 링크 스타일 */
+>>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
 .language-layer a {
   display: flex;
   align-items: center;
@@ -1269,6 +1277,10 @@ button:focus-visible {
   display: none;
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
 /* 힐링 여행 영역의 전체 너비와 위치 */
 .healing-travel {
   position: relative;
@@ -1655,7 +1667,11 @@ button:focus-visible {
 /* 카드는 components.css (.card) — 흰 상자 모양(.card-boxed)·이름표(.card-badge)도 components.css에서 채워요
    여기는 사진 높이 변수만 (--card-img-h) */
 /* 카드 이미지 높이 변수 설정 */
+<<<<<<< HEAD
 .sw-main-event .swiper-slide {
+=======
+   .sw-main-event .swiper-slide {
+>>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
   --card-img-h: 302px;
 }
 
