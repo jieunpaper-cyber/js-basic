@@ -3,3 +3,27 @@
 ## querySelectorAll
 
 ## forEach
+
+JavaScript에서 사용한 것
+
+1. 요소 선택하기
+
+- querySelector(), querySelectorAll()
+
+2. 클래스 붙였다, 떼기
+
+- classList.add()
+- classList.remove()
+- classList.toggle()
+
+3. Swiper 라이브러리
+
+- 슬라이드 동작
+- 정지, 재생 swiper.autoplay.start(), swiper.autoplay.stop()
+- 정지, 재생 상태 swiper.autoplay.running()
+
+4. 배열 객체 반복
+
+- 배열객체.forEach((item)=>{
+  하고 싶은 일...
+  })
