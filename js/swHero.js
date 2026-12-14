@@ -19,3 +19,22 @@ const swHero = new Swiper(".sw-hero", {
     prevEl: ".sw-hero .swiper-button-prev", // 이전 슬라이드 버튼 지정
   },
 });
+
+// 누르면 자동 재생을 멈추고, 다시 누르면 자동 재생이 켜짐
+// 재생, 정지 아이콘 css/style.css 의 .hero-sec.is-paused, JS 클래스만 붙였다 뗐다
+const heroSec = document.querySelector(".hero-sec");
+const heroPayBtn = heroSec.querySelector(".icon-pg-play");
+
+heroPlayBtn.addEventListener("click", () => {
+  if (swHero.autoplay.running) {
+    // 도는 중 -> 멈추기
+    swHero.autoplay.stop();
+    heroSec.classList.add("is-paused");
+    heroPlayBtn.setAttribute("aria-label", "메인 슬라이드 자동 넘김 재생");
+  } else {
+    // 멈춤 -> 재생
+    swHero.autoplay.start();
+    heroSec.classList.remove(".is-paused");
+    heroPlayBtn.setAttribute("aria-label", "메인 슬라이드 자동 넘김 정지");
+  }
+});

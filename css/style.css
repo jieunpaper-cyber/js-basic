@@ -8,13 +8,9 @@
 *::after {
   box-sizing: border-box;
 }
-
-/* 가로 방향으로 화면이 넘치는 현상 방지 */
 html {
   overflow-x: hidden;
 }
-
-/* 웹 페이지 전체에 적용되는 기본 글꼴과 글자 스타일 */
 body {
   font-family: var(--font-base);
   font-size: var(--fs-base);
@@ -25,26 +21,20 @@ body {
   background-color: var(--color-white);
   word-break: keep-all;
 }
-
-/* 목록의 기본 글머리 기호 제거 */
 ul,
 li {
   list-style: none;
 }
 
-/* 링크의 기본 밑줄과 글자색 제거 */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* 이미지의 기본 정렬 및 테두리 설정 */
 img {
   vertical-align: middle;
   border: 0;
 }
-
-/* 버튼의 브라우저 기본 디자인을 초기화하고 공통 스타일 적용 */
 button {
   margin: 0;
   padding: 0;
@@ -58,21 +48,17 @@ button {
   appearance: none; /* 브라우저/OS 기본 모양 제거 */
   -webkit-appearance: none;
 }
-
-/* 키보드로 버튼을 선택했을 때 표시되는 포커스 테두리 */
 button:focus-visible {
   outline: 2px solid #000;
   outline-offset: 2px;
 }
 
 /* styling */
-/* 전체 콘텐츠를 감싸는 기본 영역 */
 .wrap {
   width: 100%;
 }
 
 /* header styling start */
-/* 헤더 전체: 화면 상담에 고정되는 영역 */
 .header {
   position: fixed;
   top: 0;
@@ -84,8 +70,6 @@ button:focus-visible {
   background-color: var(--color-white);
   box-shadow: 1px 1px 6px rgba(26, 26, 26, 0.12);
 }
-
-/* 헤더 내부 콘텐츠를 가로로 배치하고 가운데 정렬 */
 .header .inner {
   /* position: relative; */
   width: 100%;
@@ -97,19 +81,13 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
 }
-
-/* 로고 영역 */
 .logo {
   position: relative;
 }
-
-/* 상단 내비게이션 전체 영역 */
 .nav {
   /* position: relative; */
   height: 100%;
 }
-
-/* 1차 메뉴들을 가로로 나열 */
 .depth1-wrap {
   /* position: relative; */
   height: 100%;
@@ -134,8 +112,8 @@ button:focus-visible {
   /* position: relative; */
 }
 
-/* 1차 메뉴 링크의 정렬과 글자 스타일 */
-.depth1-wrap > li > a {
+.depth1-wrap > li > a,
+.depth1-wrap > li > button {
   display: flex;
   height: 100%;
   align-items: center;
@@ -147,11 +125,11 @@ button:focus-visible {
   line-height: 1;
 }
 /* 메뉴 옆 아이콘 (원본: 꺾쇠 20 × 20, AI 15 × 16) */
-/* 메뉴 옆 꺾쇠 및 AI 아이콘 크기 */
 .depth1-wrap .icon-pg-chevron-md {
   display: flex;
   width: 20px;
   height: 20px;
+  transition: all 0.3s;
 }
 .depth1-wrap .icon-pg-ai {
   display: flex;
@@ -159,21 +137,17 @@ button:focus-visible {
   height: 16px;
   margin-left: -6px; /* 원본: 글자에 바짝 붙음 (gap 10 − 6) */
 }
-
-/* 메뉴 아이콘에 영역에 꽉 차도록 설정 */
 .depth1-wrap .icon-pg-chevron-md img,
 .depth1-wrap .icon-pg-ai img {
   width: 100%;
   height: 100%;
 }
 /* 열린 메뉴: 꺾쇠 뒤집기 (JS가 li에 is-open을 붙여요) */
-/* 메뉴가 열리면 꺾쇠 아이콘을 180도 회전 */
 .depth1-wrap > li.is-open .icon-pg-chevron-md {
   transform: rotate(180deg);
 }
 
 /* 메가 메뉴 (원본 .depth2_wrap, 2026-12-09 측정) — 처음엔 숨김 */
-/* 2차 메뉴 전체: 기본적으로 숨겨져 있는 큰 메뉴 영역 */
 .depth2-wrap {
   display: none;
   position: absolute;
@@ -186,34 +160,25 @@ button:focus-visible {
   box-shadow: 0 4px 6px rgba(26, 26, 26, 0.12);
   z-index: var(--z-dropdown);
 }
-
-/* 1차 메뉴가 열리면 해당 메뉴의 2차 메뉴 표시 */
 .depth1-wrap > li.is-open > .depth2-wrap {
   display: block;
 }
-
-/* 2차 메뉴 내부 콘텐츠를 가로로 배치 */
 .depth2-inner {
   display: flex;
   max-width: var(--layout-max);
   margin: 0 auto;
 }
-
-/* 2차 메뉴의 두 영역을 절반씩 나눔 */
 .depth2-sub {
   position: relative;
   width: 50%; /* 640 */
 }
 /* % 여백은 부모(1280) 너비 기준이라 3% = 38.4 */
-/* 첫 번째 메뉴 묶음의 오른쪽 여백 */
 .depth2-sub:first-child {
   padding-right: 3%;
 }
-/* 두 번째 메뉴 묶음의 왼쪽 여백 */
 .depth2-sub + .depth2-sub {
   padding-left: 3%;
 }
-
 /* 두 묶음 사이 세로 선 (원본 ::before, 1px #F0F0F0) */
 .depth2-sub + .depth2-sub::before {
   content: "";
@@ -235,12 +200,9 @@ button:focus-visible {
   background-color: rgba(0, 0, 0, 0.4);
   z-index: -1;
 }
-/* 헤더에 메뉴 열림 클래스가 있으면 어두운 배경 표시 */
 .header.is-menu-open .header-dim {
   display: block;
 }
-
-/* 2차 메뉴의 제목 스타일 */
 .depth2-title {
   display: block;
   font-size: 18px;
@@ -249,8 +211,6 @@ button:focus-visible {
   letter-spacing: var(--ls-base);
   color: var(--color-primary-50);
 }
-
-/* 3차 메뉴 항목을 여러 줄로 배치 */
 .depth3-list {
   display: flex;
   flex-wrap: wrap;
@@ -258,45 +218,35 @@ button:focus-visible {
   gap: 20px 2.3%;
   margin-top: 28px;
 }
-/* 3차 메뉴 각각의 항목 크기 */
 .depth3-list li {
   width: 290px;
   height: 99px; /* 원본 칸 높이 (안의 링크는 107이라 조금 넘쳐요) */
 }
-/* 3차 메뉴 카드의 기본 모양과 마우스 전환 효과 */
 .depth3-link {
   display: block;
   padding: 20px 16px;
   border-radius: 8px;
   transition: all 0.3s; /* 원본 transition: all */
 }
-/* 3차 메뉴에 마우스를 올렸을 때 배경색 변경 */
 .depth3-link:hover {
   background-color: #f6f9ff;
 }
-
-/* 3차 메뉴 아이콘 영역 */
 .depth3-icon {
   display: inline-flex;
   width: 24px;
   height: 24px;
   vertical-align: top;
 }
-/* 메뉴 아이콘 이미지 크기 */
 .depth3-icon img {
   width: 100%;
   height: 100%;
 }
-
-/* 3차 메뉴 제목 글자 스타일 */
 .depth3-title {
   font-size: 19px;
   font-weight: var(--fw-semibold);
   line-height: 1;
   letter-spacing: -0.01em;
 }
-
-/* 메뉴 설명 문구의 공통 스타일 */
 .depth3-link p,
 .depth2-card p {
   margin-top: var(--space-2);
@@ -315,11 +265,6 @@ button:focus-visible {
   border-radius: 8px;
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
-/* 헤더 오른쪽 유틸리티 메뉴(검색, 언어 등) */
 .header-util {
   position: relative;
   display: flex;
@@ -328,7 +273,6 @@ button:focus-visible {
   gap: 12px;
 }
 /* 오른쪽 아이콘 (원본: 검색은 파란 원 36, 나머지는 38 원 칸 · 아이콘 24) */
-/* 헤더 오른쪽 아이콘의 공통 원형 영역 */
 .header-util .icon-pg {
   display: flex;
   align-items: center;
@@ -337,26 +281,20 @@ button:focus-visible {
   height: 38px;
   border-radius: 50%;
 }
-/* 유틸리티 아이콘 이미지 크기 */
 .header-util .icon-pg img {
   width: 24px;
   height: 24px;
 }
-
-/* 검색 버튼의 파란색 배경 */
 .header-util .btn-search {
   width: 36px;
   height: 36px;
   background-color: var(--color-primary-50);
 }
-/* 검색 아이콘을 흰색으로 표현 */
 .header-util .btn-search img {
   width: 18px;
   height: 18px;
   filter: brightness(0) invert(1); /* 검은 아이콘 그림 → 흰색 */
 }
-
-/* 언어 선택 등 보조 메뉴의 가로 정렬 */
 .util-sub {
   position: relative;
   display: flex;
@@ -364,26 +302,20 @@ button:focus-visible {
   gap: 4px;
   height: 100%;
 }
-
-/* 언어 선택 버튼과 목록을 감싸는 부모 영역 */
 .language-wrap {
   position: relative;
   height: 100%;
 }
-/* 언어 선택 버튼의 정렬 */
 .language-wrap > button {
   display: flex;
   align-items: center;
   height: 100%;
 }
-/* 현재 선택된 언어의 글자 스타일 */
 .language-wrap .language {
   font-size: 15px;
   line-height: 1.4;
   color: var(--color-text);
 }
-
-/* 언어 선택 버튼 옆 작은 꺾쇠 아이콘 */
 .language-wrap .icon-pg-chevron-sm {
   display: flex;
   width: 16px;
@@ -391,23 +323,20 @@ button:focus-visible {
   margin-left: 5px;
   transition: all 0.3s;
 }
-/* 꺾쇠 이미지가 영역에 꽉 차도록 설정 */
 .language-wrap .icon-pg-chevron-sm img {
   width: 100%;
   height: 100%;
 }
-/* 언어 메뉴가 열리면 꺾쇠 방향 변경 */
 .language-wrap.is-open .icon-pg-chevron-sm {
   transform: rotate(180deg);
 }
 /* 언어 선택 목록 (원본 .language_layer, 2026-12-09 측정) — 처음엔 숨김 */
-/* 언어 목록: 기본적으로 숨겨진 드롭다운 */
 .language-layer {
   display: none;
   position: absolute;
   left: 0;
   top: 38px;
-  width: 104px;
+  width: 110px;
   max-height: 156px;
   overflow-y: auto; /* 9개 중 5개쯤 보이고 나머지는 스크롤 */
   padding: 8px 0 8px 8px;
@@ -416,14 +345,9 @@ button:focus-visible {
   background-color: var(--color-white);
   box-shadow: 0 0 8px rgba(26, 26, 26, 0.08);
 }
-/* 언어 선택 영역에 is-open 클래스가 있으면 목록을 표시 */
 .language-wrap.is-open .language-layer {
   display: block;
-<<<<<<< HEAD
-} /* 드롭다운 안의 언어 링크 스타일 */
-=======
-}/* 드롭다운 안의 언어 링크 스타일 */
->>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
+}
 .language-layer a {
   display: flex;
   align-items: center;
@@ -434,8 +358,6 @@ button:focus-visible {
   line-height: 1;
   color: var(--color-gray-60);
 }
-
-/* 언어 목록에 마우스를 올렸을 때 배경색 변경 */
 .language-layer a:hover {
   background-color: var(--color-gray-05);
 }
@@ -447,16 +369,12 @@ button:focus-visible {
   /* margin-top: 90px; */
   /* background-color: wheat; */
 }
-
 /* hero section */
-/* 메인 첫 화면의 대표 이미지 슬라이드 영역 */
 .hero-sec {
   margin: 162px auto 0;
 }
-
 .sw-hero {
 }
-/* 히어로 슬라이드 한 장의 크기와 모양 */
 .sw-hero .swiper-slide {
   position: relative;
   width: 940px;
@@ -464,7 +382,6 @@ button:focus-visible {
   border-radius: var(--radius-lg);
   overflow: hidden;
 }
-/* 슬라이드 이미지가 영역을 가득 채우도록 설정 */
 .sw-hero .hero-img {
   display: block;
   width: 100%;
@@ -475,8 +392,6 @@ button:focus-visible {
   height: 100%;
   object-fit: cover;
 }
-
-/* 이미지 위에 겹쳐지는 제목과 설명 영역 */
 .sw-hero .swiper-slide a {
   position: absolute;
   left: var(--space-12);
@@ -486,7 +401,6 @@ button:focus-visible {
   text-align: left; /* css/swiper.css의 가운데 정렬 덮어쓰기 */
 }
 /* 가운데(지금) 카드 아래쪽 검은 그라데이션 — 글자가 잘 보이게 (원본 .swiper-slide-active:after) */
-/* 현재 활성화된 슬라이드 아래쪽에 어두운 그라데이션 적용 */
 .sw-hero .swiper-slide-active::after {
   content: "";
   position: absolute;
@@ -515,7 +429,6 @@ button:focus-visible {
   );
 }
 /* 글자 등장 효과: 처음엔 오른쪽에 숨어 있다가, 지금 카드가 되면 차례로 나타나요 (원본 0.6s, 0.1/0.2/0.3s 늦게) */
-/* 슬라이드가 활성화되기 전에는 글자와 버튼을 오른쪽에 숨김 */
 .sw-hero .swiper-slide a strong,
 .sw-hero .swiper-slide a em,
 .sw-hero .swiper-slide a .view {
@@ -525,14 +438,12 @@ button:focus-visible {
     opacity 0.6s,
     transform 0.6s;
 }
-/* 현재 슬라이드가 되면 글자와 버튼이 제자리로 나타남 */
 .sw-hero .swiper-slide-active a strong,
 .sw-hero .swiper-slide-active a em,
 .sw-hero .swiper-slide-active a .view {
   opacity: 1;
   transform: translateX(0);
 }
-/* 제목, 설명, 버튼이 순서대로 나타나도록 시간차 적용 */
 .sw-hero .swiper-slide-active a strong {
   transition-delay: 0.1s;
 }
@@ -542,8 +453,6 @@ button:focus-visible {
 .sw-hero .swiper-slide-active a .view {
   transition-delay: 0.3s;
 }
-
-/* 히어로 제목의 크기와 두 줄 말줄임 처리 */
 .sw-hero .swiper-slide a strong {
   display: block;
   font-size: var(--fs-display);
@@ -559,8 +468,6 @@ button:focus-visible {
   line-clamp: 2;
   overflow: hidden;
 }
-
-/* 제목 아래 설명 문구의 한 줄 말줄임 처리 */
 .sw-hero .swiper-slide a em {
   display: block;
   font-size: var(--fs-lg);
@@ -573,12 +480,9 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* 둘러보기 버튼에 마우스를 올리면 테두리를 밝게 변경 */
 .sw-hero .swiper-slide a:hover .view {
   border-color: var(--color-white);
 }
-/* 둘러보기 버튼의 모양과 내부 정렬 */
 .sw-hero .swiper-slide a .view {
   display: inline-flex;
   /* width: fit-content; */
@@ -592,8 +496,6 @@ button:focus-visible {
   border-radius: var(--radius-sm);
   margin-top: 31px;
 }
-
-/* 버튼 안의 화살표 아이콘 방향과 크기 */
 .sw-hero .swiper-slide a .view .rt {
   width: var(--icon-sm);
   height: var(--icon-sm);
@@ -609,7 +511,6 @@ button:focus-visible {
 }
 
 /* 이전 · 다음 버튼: 1280 상자 양끝 (원본 .nav_btn) */
-/* 이전, 다음 슬라이드 버튼을 양쪽에 배치 */
 .sw-hero .nav-btn {
   position: absolute;
   left: 50%;
@@ -619,7 +520,6 @@ button:focus-visible {
   transform: translateX(-50%);
   z-index: 5;
 }
-/* 이전, 다음 버튼의 공통 크기와 정렬 */
 .sw-hero .nav-btn .swiper-button-prev,
 .sw-hero .nav-btn .swiper-button-next {
   position: absolute;
@@ -631,17 +531,14 @@ button:focus-visible {
   height: 60px;
   margin: 0;
 }
-/* 이전 버튼을 왼쪽에 배치 */
 .sw-hero .nav-btn .swiper-button-prev {
   left: 54px;
   right: auto;
 }
-/* 다음 버튼은 오른쪽에 배치 */
 .sw-hero .nav-btn .swiper-button-next {
   left: auto;
   right: 54px;
 }
-/* 이전, 다음 버튼의 원형 배경과 아이콘 정렬 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg {
   width: var(--btn-icon-lg);
   height: var(--btn-icon-lg);
@@ -652,14 +549,10 @@ button:focus-visible {
   justify-content: center;
   color: var(--color-white);
 }
-
-/* 화살표 아이콘의 크기와 왼쪽 방향 회전 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg {
   width: var(--icon-md);
   height: var(--icon-md);
 }
-
-/* SVG 화살표가 아이콘 영역을 가득 채우도록 설정 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg.lt {
   transform: rotate(-180deg);
 }
@@ -667,8 +560,6 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
-
-/* 현재 슬라이드 번호와 정지, 재생 버튼 영역 */
 .sw-hero .nav-btn .btn-pg-icon-full-lg .icon-pg-arwright-lg svg path {
   stroke: currentColor;
   stroke-width: 2.5px;
@@ -684,8 +575,6 @@ button:focus-visible {
   transform: translateX(-50%);
   z-index: 5;
 }
-
-/* 현재 페이지와 전체 페이지 숫자 표시 */
 .sw-hero .page-btn .swiper-pagination {
   position: absolute;
   left: auto;
@@ -705,8 +594,6 @@ button:focus-visible {
 }
 .sw-hero .page-btn .swiper-pagination .swiper-pagination-total {
 }
-
-/* 정지, 재생 버튼의 위치와 글자 크기 */
 .sw-hero .page-btn .rolling {
   position: absolute;
   right: var(--space-12);
@@ -714,15 +601,13 @@ button:focus-visible {
   font-size: 13px; /* 원본 계산값: 줄 높이 18.2 (13 × 1.4) */
   line-height: 1.4;
 }
-
-/* 정지, 재생 아이콘의 공통 정렬 */
 .sw-hero .page-btn .rolling .icon-pg-play {
   display: inline-flex;
   vertical-align: top;
+}
+.sw-hero .page-btn .rolling .icon-pg-play {
   color: var(--color-white);
 }
-
-/* 기본 상태에서는 정지 아이콘을 표시 */
 .sw-hero .page-btn .rolling .icon-pg-play .stop {
   display: block;
   width: 16px;
@@ -735,8 +620,6 @@ button:focus-visible {
 .sw-hero .page-btn .rolling .icon-pg-play .stop svg rect {
   fill: currentColor;
 }
-
-/* 기본 상태에서는 재생 아이콘을 숨김 */
 .sw-hero .page-btn .rolling .icon-pg-play .play {
   display: none; /* 처음엔 정지 아이콘만 */
   width: 16px;
@@ -750,7 +633,6 @@ button:focus-visible {
   fill: currentColor;
 }
 /* 멈춘 상태 (JS가 .hero-sec에 is-paused를 붙여요) */
-/* 술라이드가 멈춘 상태에서는 정지 아이콘 대신 재생 아이콘 표시 */
 .hero-sec.is-paused .rolling .icon-pg-play .stop {
   display: none;
 }
@@ -765,7 +647,6 @@ button:focus-visible {
   margin: 62px auto 0;
   padding-bottom: var(--space-section);
 }
-/* 빠른 메뉴 영역의 제목 */
 .main-quick-nav h3 {
   font-size: var(--fs-section);
   letter-spacing: var(--ls-base);
@@ -774,7 +655,7 @@ button:focus-visible {
 .main-quick-nav h3 strong {
   font-weight: var(--fw-extrabold);
 }
-/* 빠른 메뉴 슬라이드와 내부 항목 정렬 */
+
 .sw-quick {
   padding-top: var(--space-8);
 }
@@ -782,19 +663,14 @@ button:focus-visible {
   display: flex;
   align-items: center;
 }
-/* 빠른 메뉴 항목 하나의 너비 */
 .sw-quick .swiper-slide {
   width: 122px;
 }
-
-/* 아이콘 위, 메뉴 이름 아래로 세로 배치 */
 .sw-quick .swiper-slide a {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
-
-/* 빠른 메뉴 이름의 글자 스타일 */
 .sw-quick .swiper-slide a strong {
   display: block;
   padding-top: var(--space-4);
@@ -803,8 +679,6 @@ button:focus-visible {
   line-height: var(--lh-tight);
   letter-spacing: -0.05em;
 }
-
-/* 빠른 메뉴 아이콘을 담는 둥근 상자 */
 .sw-quick .swiper-slide a .icon {
   display: flex;
   align-items: center;
@@ -815,20 +689,16 @@ button:focus-visible {
   box-shadow: 0 0 6px rgba(26, 26, 26, 0.15);
   transition: border-radius 0.5s ease-in-out;
 }
-/* 아이콘 이미지 크기 */
 .sw-quick .swiper-slide a .icon img {
   width: 60px;
   height: auto;
   /* object-fit: contain; */
 }
-
-/* 마우스를 올리면 아이콘 상자를 완전한 원형으로 변경 */
 .sw-quick .swiper-slide a:hover .icon {
   border-radius: var(--radius-full);
 }
 
 /* AI digest */
-/* AI 요약 영역의 배경 이미지와 그라데이션 */
 .ai-digest {
   padding-top: 87px;
   background:
@@ -836,8 +706,6 @@ button:focus-visible {
     linear-gradient(180deg, #e9f0fe 0%, rgba(242, 246, 255, 0.6) 123.06%);
   /* background-size: auto; */
 }
-
-/* AI 요약 제목과 안내 아이콘을 가로로 배치 */
 .ai-digest .title-wrap {
   display: flex;
   width: var(--layout-max);
@@ -845,8 +713,6 @@ button:focus-visible {
   gap: var(--space-3);
   margin: 0 auto;
 }
-
-/* AI 요약 제목 글자 스타일 */
 .ai-digest h3 {
   font-size: var(--fs-section);
   letter-spacing: var(--ls-base);
@@ -855,8 +721,6 @@ button:focus-visible {
 .ai-digest h3 strong {
   font-weight: var(--fw-extrabold);
 }
-
-/* 제목 옆 안내 아이콘 크기 */
 .ai-digest .title-wrap .icon-pg-info-md {
   flex: 0 0 20px;
   /* width: 20px; */
@@ -866,14 +730,10 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
-
 /* ⓘ 말풍선 (원본 .wrap_layerpop, 2026-12-09 측정) — 처음엔 숨김 */
-/* 안내 아이콘을 누르면 나타나는 설명 레이어의 기준 영역 */
 .ai-digest .title-wrap {
   position: relative;
 }
-
-/* 안내 설명 레이어: 기본 상태에서는 숨김 */
 .ai-digest .title-wrap .wrap-layerpop {
   display: none;
   position: absolute;
@@ -882,24 +742,19 @@ button:focus-visible {
   z-index: 200;
 }
 /* 흰 상자는 안쪽 .layerpop에 — 어두운 배경(.dimmed)보다 위에 그려지게 */
-/* 설명 레이어의 흰색 상자 모양 */
 .ai-digest .wrap-layerpop .layerpop {
   position: relative;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 6px;
   background-color: var(--color-white);
 }
-/* JS가 is-open 클래스를 추가하면 설명 레이어 표시 */
 .ai-digest .title-wrap .wrap-layerpop.is-open {
   display: block;
 }
-
-/* 설명 레이어 내부 글과 문단의 여백 */
 .ai-digest .wrap-layerpop .cont {
   padding: var(--space-4) 52px var(--space-4) var(--space-4);
   text-align: left;
 }
-/* 설명 레이어 안의 소제목 */
 .ai-digest .wrap-layerpop .stit {
   display: block;
   font-size: var(--fs-base);
@@ -907,20 +762,15 @@ button:focus-visible {
   line-height: 1;
   letter-spacing: normal;
 }
-/* 설명 문단의 글자 스타일 */
 .ai-digest .wrap-layerpop .cont p {
   font-size: var(--fs-sm);
   line-height: 1.3;
   letter-spacing: var(--ls-base);
   margin-top: var(--space-2);
 }
-
-/* 소제목 앞에 여백 추가 */
 .ai-digest .wrap-layerpop .cont p + .stit {
   margin-top: 20px;
 }
-
-/* 설명 레이어의 닫기 버튼 위치와 크기 */
 .ai-digest .wrap-layerpop .close {
   position: absolute;
   top: var(--space-4);
@@ -928,16 +778,12 @@ button:focus-visible {
   width: 20px;
   height: 20px;
 }
-
-/* 닫기 버튼 이미지의 크기 */
 .ai-digest .wrap-layerpop .close span,
 .ai-digest .wrap-layerpop .close img {
   display: block;
   width: 100%;
   height: 100%;
 }
-
-/* 설명 레이어가 열렸을 때 화면을 어둡게 덮는 배경 */
 .ai-digest .wrap-layerpop .dimmed {
   position: fixed;
   left: 0;
@@ -947,31 +793,23 @@ button:focus-visible {
   background-color: rgba(0, 0, 0, 0.4);
   z-index: -1; /* 말풍선 뒤, 화면 앞 */
 }
-
-/* AI 요약 카드 슬라이드 전체 영역 */
 .sw-ai {
   position: relative;
   padding: 37px 0 86px;
 }
-
 /* 카드 사이 간격·가운데 정렬은 Swiper 옵션(js/swAi.js)으로 */
-/* AI 요약 카드 한 장의 크기와 정렬 */
 .sw-ai .swiper-slide {
   width: 410px;
   height: 376px;
   text-align: left; /* css/swiper.css의 가운데 정렬 덮어쓰기 */
 }
-
 /* 점 페이지 표시 (원본: 카드 아래, 지금 점 16 × 8) */
-/* 카드 아래쪽 페이지 표시 점의 위치와 정렬 */
 .sw-ai .swiper-pagination {
   bottom: 50px;
   display: flex;
   justify-content: center;
   gap: var(--space-2);
 }
-
-/* 비활성 페이지 표시 점의 크기와 색상 */
 .sw-ai .swiper-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
@@ -979,14 +817,11 @@ button:focus-visible {
   background-color: #8e8e8e;
   opacity: 1;
 }
-/* 현재 페이지 표시 점은 길게 강조 */
 .sw-ai .swiper-pagination .swiper-pagination-bullet-active {
   width: 16px;
   border-radius: 50px;
   background-color: var(--color-gray-80);
 }
-
-/* AI 요약 카드의 흰색 배경과 내부 여백 */
 .sw-ai .swiper-slide .cont {
   position: relative;
   height: 100%;
@@ -996,8 +831,6 @@ button:focus-visible {
   box-shadow: 0 0 20px #d0dbf0;
   overflow: hidden;
 }
-
-/* 카드 상단의 AI 요약, 사용자 후기 유형 표시 */
 .sw-ai .swiper-slide .cont em {
   position: absolute;
   left: 36px;
@@ -1014,8 +847,6 @@ button:focus-visible {
   background-color: var(--color-primary-50);
   border-radius: 0 0 4px 4px;
 }
-
-/* 카드 유형 표시 안의 파일 아이콘 크기 */
 .sw-ai .swiper-slide .cont em .icon-filetex-sm {
   flex: 0 0 16px;
   height: 16px;
@@ -1028,19 +859,15 @@ button:focus-visible {
   stroke: currentColor;
 }
 /* "사용자 후기" 말풍선 아이콘은 원본 색 그대로 (#333 채움 + 흰 점) */
-/* 사용자 후기 말풍선 아이콘의 선 색상 */
 .sw-ai .swiper-slide .cont em .icon-review svg path {
   stroke: #333;
 }
-
-/* 카드 제목과 썸네일이 나란히 들어가는 제목 영역 */
 .sw-ai .swiper-slide .cont .tit {
   display: flex;
   align-items: center;
   height: 52px;
   margin-left: 68px;
 }
-/* 카드 제목의 글자 스타일과 두 줄 말줄임 */
 .sw-ai .swiper-slide .cont .tit strong {
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
@@ -1054,7 +881,6 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* 카드 본문 설명의 구분선과 여섯 줄 말줄임 */
 .sw-ai .swiper-slide .cont p {
   box-sizing: content-box;
   margin-top: 20px;
@@ -1069,8 +895,6 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* 카드 왼쪽 위에 표시되는 원형 썸네일 */
 .sw-ai .swiper-slide .cont .thumbs {
   position: absolute;
   left: 36px;
@@ -1080,14 +904,11 @@ button:focus-visible {
   border-radius: var(--radius-full);
   overflow: hidden;
 }
-/* 썸네일 이미지가 원형 영역을 채우도록 설정 */
 .sw-ai .swiper-slide .cont .thumbs img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-/* 카드 아래쪽의 기사 페이지 이동 버튼 */
 .sw-ai .swiper-slide .cont .btn-pg-xs {
   position: absolute;
   left: 36px;
@@ -1102,13 +923,10 @@ button:focus-visible {
   display: flex;
   align-items: center;
 }
-/* 이동 버튼 안의 글자 간격 */
 .sw-ai .swiper-slide .cont .btn-pg-xs span {
   /* line-height: 32px; */
   letter-spacing: normal;
 }
-
-/* AI 요약 슬라이드의 이전, 다음 버튼 위치 기준 */
 .sw-ai .page-btn {
   position: absolute;
   left: 50%;
@@ -1119,8 +937,6 @@ button:focus-visible {
   z-index: 5;
   --btn-size: 40px; /* AI 버튼만 40px — 버튼 부품(components.css)이 이 값을 읽어요 */
 }
-
-/* AI 요약 슬라이드의 이전 버튼 */
 .sw-ai .page-btn .swiper-button-prev {
   position: absolute;
   left: -19px; /* 원본: 1280 상자 밖으로 19px */
@@ -1129,8 +945,6 @@ button:focus-visible {
   height: var(--btn-size);
   margin: 0;
 }
-
-/* AI 요약 슬라이드의 다음 버튼 */
 .sw-ai .page-btn .swiper-button-next {
   position: absolute;
   left: auto;
@@ -1141,12 +955,9 @@ button:focus-visible {
   margin: 0;
 }
 
-/* AI 요약 아래 홍보 배너와 다음 영역 사이의 간격 */
 .promo-banner {
   margin: var(--space-section) 0 0;
 }
-
-/* 배너 전체를 감싸는 링크 영역 */
 .sw-promo-banner a {
   position: relative;
   width: 100%;
@@ -1157,8 +968,6 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
 }
-
-/* 배너 양쪽에 배치되는 이미지 영역 */
 .sw-promo-banner a .banner-img {
   position: absolute;
   left: 0;
@@ -1168,25 +977,19 @@ button:focus-visible {
   height: 100%;
   display: inline-block;
 }
-
-/* 오른쪽 이미지일 경우 오른쪽 끝으로 이동 */
 .sw-promo-banner a .banner-img.right {
   left: auto;
   right: 0;
 }
-
-/* 배너 이미지가 이미지 영역을 가득 채우도록 설정 */
 .sw-promo-banner a .banner-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* 배너 중앙의 제목과 설명 영역 */
 .sw-promo-banner a .cont {
   padding: 0 30%;
   text-align: center;
 }
-/* 배너 제목 글자 스타일 */
 .sw-promo-banner a .cont strong {
   display: block;
   font-size: 28px;
@@ -1194,7 +997,6 @@ button:focus-visible {
   letter-spacing: var(--ls-base);
   line-height: var(--lh-tight);
 }
-/* 배너 설명 문구 스타일 */
 .sw-promo-banner a .cont p {
   margin-top: var(--space-2);
   font-size: 18px;
@@ -1202,9 +1004,7 @@ button:focus-visible {
   letter-spacing: var(--ls-base);
   line-height: var(--lh-tight);
 }
-.sw-
-
-/* 배너 아래쪽 페이지 숫자와 정지, 재생 버튼 영역 */romo-banner .page-btn {
+.sw-promo-banner .page-btn {
   position: absolute;
   left: 50%;
   bottom: 0;
@@ -1216,7 +1016,6 @@ button:focus-visible {
   justify-content: flex-end;
   gap: 2px;
 }
-/* 배너 슬라이드의 현재 페이지와 전체 페이지 표시 */
 .sw-promo-banner .page-btn .swiper-pagination {
   position: static;
   width: auto;
@@ -1231,12 +1030,9 @@ button:focus-visible {
   font-weight: 700;
   color: var(--color-gray-30);
 }
-/* 현재 페이지 숫자는 흰색으로 강조 */
 .sw-promo-banner .page-btn .swiper-pagination .swiper-pagination-current {
   color: var(--color-white);
 }
-
-/* 정지, 재생 버튼의 배경과 내부 정렬 */
 .sw-promo-banner .page-btn .rolling {
   height: 24px;
   background-color: rgba(0, 0, 0, 0.5);
@@ -1245,7 +1041,6 @@ button:focus-visible {
   align-items: center;
   justify-content: center;
 }
-/* 정지, 재생 아이콘의 크기와 정렬 */
 .sw-promo-banner .page-btn .rolling .icon-pg-play {
   display: flex;
   align-items: center;
@@ -1260,28 +1055,19 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
-
-/* SVG 정지, 재생 아이콘의 색상 */
 .sw-promo-banner .page-btn .rolling .icon-pg-play span path {
   fill: var(--color-white);
 }
 .sw-promo-banner .page-btn .rolling .icon-pg-play span rect {
   fill: var(--color-white);
 }
-
 .sw-promo-banner .page-btn .rolling .icon-pg-play .stop {
   /* display: none; */
 }
-/* 재생 아이콘을 기본 상태에서 숨김 */
 .sw-promo-banner .page-btn .rolling .icon-pg-play .play {
   display: none;
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
-/* 힐링 여행 영역의 전체 너비와 위치 */
 .healing-travel {
   position: relative;
   width: 100%;
@@ -1289,7 +1075,6 @@ button:focus-visible {
   margin: 0 auto;
   padding: var(--space-section) 0 0;
 }
-/* 영역 제목 */
 .healing-travel h3 {
   font-size: var(--fs-section);
   line-height: var(--lh-title);
@@ -1299,7 +1084,6 @@ button:focus-visible {
 .healing-travel h3 strong {
   font-weight: var(--fw-extrabold);
 }
-/* 슬라이드가 들어가는 영역 */
 .healing-travel .container {
   position: relative;
   width: 100%;
@@ -1308,14 +1092,11 @@ button:focus-visible {
 }
 .sw-healing-travel {
 }
-
-/* 슬라이드 카드 한 장의 크기 */
 .sw-healing-travel .swiper-slide {
   position: relative;
   width: 410px;
   height: 547px;
 }
-/* 카드 오른쪽 위 하트 아이콘 */
 .sw-healing-travel .swiper-slide .icon-pg-heart-lg {
   position: absolute;
   right: var(--space-3);
@@ -1334,8 +1115,6 @@ button:focus-visible {
 .sw-healing-travel .swiper-slide .icon-pg-heart-lg svg path {
   stroke-width: 1.8px;
 }
-
-/* 카드 전체를 클릭 영역으로 설정 */
 .sw-healing-travel .swiper-slide a {
   position: relative;
   display: block;
@@ -1344,20 +1123,16 @@ button:focus-visible {
   border-radius: 16px;
   text-align: left;
 }
-
-/* 카드 이미지 영역 */
 .sw-healing-travel .swiper-slide a .healing-img {
   display: block;
   height: 100%;
 }
-/* 이미지를 카드 크기에 맞게 채우기 */
 .sw-healing-travel .swiper-slide a .healing-img img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-/* 이미지 아래쪽에 제목이 잘 보이도록 그라데이션 배치 */
 .sw-healing-travel .swiper-slide a .tit {
   position: absolute;
   left: 0;
@@ -1373,8 +1148,6 @@ button:focus-visible {
     rgba(var(--base-rgb), 1) 100%
   );
 }
-
-/* 카드 제목을 이미지 아래쪽에 배치 */
 .sw-healing-travel .swiper-slide a .tit strong {
   position: absolute;
   left: var(--space-8);
@@ -1393,8 +1166,6 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* 슬라이드 페이지 버튼 전체 영역 */
 .sw-healing-travel .page-btn {
   position: relative;
   display: inline-flex;
@@ -1420,14 +1191,11 @@ button:focus-visible {
   width: 32px;
   height: 32px;
 }
-
-/* 페이지 표시 점을 가로로 배치 */
 .sw-healing-travel .page-btn .swiper-pagination {
   position: static;
   display: flex;
   gap: var(--space-2);
 }
-/* 가본 페이지 표시 점 */
 .sw-healing-travel .page-btn .swiper-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
@@ -1435,7 +1203,6 @@ button:focus-visible {
   opacity: 1;
   margin: 0;
 }
-/* 현재 페이지 표시 점 강조 */
 .sw-healing-travel
   .page-btn
   .swiper-pagination
@@ -1446,13 +1213,11 @@ button:focus-visible {
   background-color: var(--color-gray-80);
 }
 
-/* 트렌드 여행 영역 */
 .trend-travel {
   position: relative;
   text-align: center;
   margin: var(--space-section) 0 0;
 }
-/* 영역 뒤에 깔리는 그라데이션 배경 */
 .trend-travel .bg {
   position: absolute;
   left: 0;
@@ -1467,8 +1232,6 @@ button:focus-visible {
     #ffdef6 105.84%
   );
 }
-
-/* 영역 제목 */
 .trend-travel h3 {
   padding: 49px 0 0;
   font-size: var(--fs-section);
@@ -1476,18 +1239,14 @@ button:focus-visible {
   line-height: var(--lh-title);
   letter-spacing: var(--ls-base);
 }
-
-/* 트렌드 여행 슬라이드 영역 */
 .sw-trend-travel {
   padding: 133px 0 0;
   z-index: 1;
 }
-/* 슬라이드 카드 크기 */
 .sw-trend-travel .swiper-slide {
   width: 302px;
   height: 410px;
 }
-/* 카드 전체 디자인 */
 .sw-trend-travel .swiper-slide a {
   position: relative;
   display: block;
@@ -1499,22 +1258,17 @@ button:focus-visible {
   /* box-shadow: 0 0 20px rgba(26, 26, 26, 0.08); */
   filter: drop-shadow(0 0 20px rgba(26, 26, 26, 0.08));
 }
-
-/* 카드 이미지 영역 */
 .sw-trend-travel .swiper-slide a .trend-img {
   display: block;
   width: 100%;
   height: 302px;
   overflow: hidden;
 }
-/* 이미지 크기를 카드에 맞춤 */
 .sw-trend-travel .swiper-slide a .trend-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-/* 이미지 아래쪽 제목 상자 */
 .sw-trend-travel .swiper-slide a .tit {
   position: relative;
   height: 108px;
@@ -1522,7 +1276,6 @@ button:focus-visible {
   border-radius: 0 0 8px 8px;
   overflow: hidden;
 }
-/* 제목을 상자 가운데 배치 */
 .sw-trend-travel .swiper-slide a .tit strong {
   position: absolute;
   left: var(--space-6);
@@ -1541,8 +1294,6 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-/* 슬라이드 페이지 버튼 영역 */
 .sw-trend-travel .page-btn {
   position: relative;
   width: 100%;
@@ -1550,7 +1301,6 @@ button:focus-visible {
   margin: 0 auto;
   padding: 0 0 var(--space-1);
 }
-/* 이전 버튼을 오른쪽 아래에 배치 */
 .sw-trend-travel .page-btn .swiper-button-prev {
   position: absolute;
   right: 44px;
@@ -1561,7 +1311,6 @@ button:focus-visible {
   height: 32px;
   margin: 0;
 }
-/* 다음 버튼을 오른쪽 끝에 배치 */
 .sw-trend-travel .page-btn .swiper-button-next {
   position: absolute;
   right: 0;
@@ -1573,7 +1322,6 @@ button:focus-visible {
 }
 /* 버튼 모양·아이콘, 숫자·진행 막대는 components.css */
 
-/* 진행 중인 이벤트 영역 */
 .ongoing-event {
   position: relative;
   width: 100%;
@@ -1582,7 +1330,6 @@ button:focus-visible {
   padding-top: var(--space-section);
   border-top: 1px solid var(--color-gray-10);
 }
-/* 영역 제목 */
 .ongoing-event h3 {
   font-size: var(--fs-section);
   line-height: var(--lh-title);
@@ -1594,24 +1341,21 @@ button:focus-visible {
 }
 
 /* 더보기 모양은 components.css (.more-view) — 여기는 위치만 */
-/* 더보기 버튼 위치 */
 .ongoing-event .more-view {
   position: absolute;
   right: 0;
   top: 77px;
 }
-/* 슬라이드 영역 */
+
 .sw-ongoing-event {
   position: static;
 }
 /* 카드 모양은 components.css (.card) — 여기는 슬라이드 너비와 사진 높이만 */
-/* 카드 너비와 이미지 높이 설정 */
 .sw-ongoing-event .swiper-slide {
   width: 302px;
   --card-img-h: 426px;
 }
 
-/* 이전 버튼 위치 */
 .sw-ongoing-event .swiper-button-prev {
   position: absolute;
   right: 44px;
@@ -1622,7 +1366,6 @@ button:focus-visible {
   height: 32px;
   margin: 0;
 }
-/* 다음 버튼 위치 */
 .sw-ongoing-event .swiper-button-next {
   position: absolute;
   right: 0;
@@ -1643,7 +1386,6 @@ button:focus-visible {
   border-top: 1px solid var(--color-gray-10);
   padding-top: var(--space-section);
 }
-/* 영역 제목 */
 .main-event h3 {
   margin: 0 var(--space-3);
   font-size: var(--fs-section);
@@ -1652,30 +1394,21 @@ button:focus-visible {
   letter-spacing: var(--ls-base);
 }
 /* 더보기 모양은 components.css — 여기는 위치만 */
-/* 더보기 버튼 위치 */
 .main-event .more-view {
   position: absolute;
   right: var(--space-3);
   top: 77px;
 }
 
-/* 주요 이벤트 슬라이드 영역 */
 .sw-main-event {
   position: static;
   padding: 32px 12px 0;
 }
 /* 카드는 components.css (.card) — 흰 상자 모양(.card-boxed)·이름표(.card-badge)도 components.css에서 채워요
    여기는 사진 높이 변수만 (--card-img-h) */
-/* 카드 이미지 높이 변수 설정 */
-<<<<<<< HEAD
 .sw-main-event .swiper-slide {
-=======
-   .sw-main-event .swiper-slide {
->>>>>>> c508c6244669d4e455afa08c1af273ffeffbc57a
   --card-img-h: 302px;
 }
-
-/* 이전 버튼 위치 */
 .sw-main-event .swiper-button-prev {
   position: absolute;
   right: 56px;
@@ -1686,7 +1419,6 @@ button:focus-visible {
   height: 32px;
   margin: 0;
 }
-/* 다음 버튼 위치 */
 .sw-main-event .swiper-button-next {
   position: absolute;
   right: 12px;
@@ -1699,7 +1431,6 @@ button:focus-visible {
 /* 버튼 모양·아이콘, 숫자·진행 막대는 components.css — 위치만 위 두 규칙에 */
 
 /* 홍보 배너 2 (docs/reference/promo-banner.md "홍보 배너 2") — 선택자만 미리 적어 둠 */
-/* 두 번째 홍보 배너 영역 */
 .promo-banner-box {
   width: 100%;
   max-width: var(--layout-max);
@@ -1707,8 +1438,6 @@ button:focus-visible {
 }
 .sw-promo-banner-box {
 }
-
-/* 배너 전체 */
 .sw-promo-banner-box .swiper-slide a {
   position: relative;
   display: flex;
@@ -1718,7 +1447,6 @@ button:focus-visible {
   overflow: hidden;
   text-align: left;
 }
-/* 배너 이미지 위치와 크기 */
 .sw-promo-banner-box .swiper-slide a .banner-img {
   position: absolute;
   right: 200px;
@@ -1726,14 +1454,11 @@ button:focus-visible {
   width: 314px;
   height: 160px;
 }
-/* 이미지가 영역을 꽉 채우도록 설정 */
 .sw-promo-banner-box .swiper-slide a .banner-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-
-/* 배너 텍스트 위치 */
 .sw-promo-banner-box .swiper-slide a .cont {
   position: absolute;
   left: 200px;
@@ -1741,7 +1466,6 @@ button:focus-visible {
   top: 50%;
   transform: translateY(-50%);
 }
-/* 배너 제목 */
 .sw-promo-banner-box .swiper-slide a .cont strong {
   display: block;
   font-size: 24px;
@@ -1749,7 +1473,6 @@ button:focus-visible {
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-base);
 }
-/* 배너 설명 */
 .sw-promo-banner-box .swiper-slide a .cont p {
   margin-top: 9px;
   font-size: 18px;
@@ -1758,7 +1481,6 @@ button:focus-visible {
 }
 
 /* 점 + 정지/재생 버튼 */
-/* 페이지 표시 점과 정지, 재생 버튼 영역 */
 .sw-promo-banner-box .page-btn {
   display: flex;
   align-items: center;
@@ -1767,7 +1489,6 @@ button:focus-visible {
   margin-top: 24px;
   padding-bottom: 1px;
 }
-/* 페이지 표시 점 전체 */
 .sw-promo-banner-box .page-btn .swiper-pagination {
   position: static;
   width: auto;
@@ -1775,8 +1496,6 @@ button:focus-visible {
   align-items: center;
   gap: var(--space-2);
 }
-
-/* 기본 페이지 표시 점 */
 .sw-promo-banner-box .page-btn .swiper-pagination .swiper-pagination-bullet {
   width: 8px;
   height: 8px;
@@ -1784,7 +1503,6 @@ button:focus-visible {
   opacity: 1;
   margin: 0;
 }
-/* 현재 페이지 표시 점 강조 */
 .sw-promo-banner-box
   .page-btn
   .swiper-pagination
@@ -1793,15 +1511,11 @@ button:focus-visible {
   border-radius: var(--radius-full);
   background-color: var(--color-gray-80);
 }
-
-/* 정지, 재생 버튼 영역 */
 .sw-promo-banner-box .page-btn .rolling {
   height: 28px;
 }
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play {
 }
-
-/* 재생 버튼의 바깥 영역 */
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play > span {
   display: flex;
   align-items: center;
@@ -1811,31 +1525,24 @@ button:focus-visible {
   border-radius: var(--radius-full);
   background-color: var(--color-white);
 }
-/* 마우스를 올렸을 때 버튼 배경 변경 */
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play:hover > span {
   background-color: var(--color-gray-05);
 }
-
-/* 버튼 안쪽 아이콘 영역 */
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play > span > span {
   display: inline-flex;
   align-items: center;
   width: 16px;
   height: 16px;
 }
-
-/* SVG 아이콘 크기 */
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play svg {
   width: 100%;
   height: 100%;
 }
-/* 재생 아이콘은 기본적으로 숨김 */
 .sw-promo-banner-box .page-btn .rolling .icon-pg-play > span.play {
   display: none;
 }
 
 /* 여행 소식 (docs/reference/news.md) — 선택자만 미리 적어 둠 */
-/* 여행 소식 영역 */
 .travel-news {
   position: relative;
   width: 100%;
@@ -1843,31 +1550,24 @@ button:focus-visible {
   padding-top: var(--space-section);
   margin: 0 auto;
 }
-/* 영역 제목 */
 .travel-news h3 {
   font-weight: var(--fw-extrabold);
 }
-
 /* 더보기 모양은 components.css — 여기는 위치만 */
-/* 더보기 버튼 위치 */
 .travel-news .more-view {
   position: absolute;
   right: 0;
   top: 77px;
 }
-
-/* 소식 카드 목록을 가로로 배치 */
 .travel-news .news-list {
   display: flex;
   gap: 24px;
   padding-top: var(--space-8);
 }
-/* 목록 안의 개별 카드 */
 .travel-news .news-list li {
   position: relative;
   flex: 1;
 }
-/* 카드 링크 영역 */
 .travel-news .news-list li a {
   display: block;
   height: 255px;
@@ -1877,13 +1577,10 @@ button:focus-visible {
   overflow: hidden;
   transition: all 0.3s ease;
 }
-/* 마우스를 올렸을 때 카드 스타일 변경 */
 .travel-news .news-list li a:hover {
   border-radius: 20px;
   background-color: #eef2f7;
 }
-
-/* 카드 상단의 소식 분류 라벨 */
 .travel-news .news-list li .news-label {
   position: absolute;
   left: 32px;
@@ -1897,8 +1594,6 @@ button:focus-visible {
   line-height: 24px;
   letter-spacing: normal;
 }
-
-/* 소식 제목 */
 .travel-news .news-list li strong {
   font-size: var(--fs-lg);
   font-weight: var(--fw-semibold);
@@ -1912,7 +1607,6 @@ button:focus-visible {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-/* 게시 날짜 */
 .travel-news .news-list li .news-date {
   display: block;
   margin-top: 24px;
@@ -1921,7 +1615,6 @@ button:focus-visible {
   line-height: 1;
   color: var(--color-gray-70);
 }
-/* 카드 오른쪽 위 고정 아이콘 */
 .travel-news .news-list li .icon-pin-md {
   position: absolute;
   right: 20px;
@@ -1943,10 +1636,8 @@ button:focus-visible {
 /* main styling end */
 
 /* footer styling start (docs/reference/footer.md, 2026-12-09 원본 측정) */
-/* 푸터 전체 영역 */
 .footer {
   /* 푸터에서만 쓰는 색 → 영역 안 변수 */
-  /* 푸터에서만 사용하는 색상 변수 */
   --footer-line: #e4e4e4; /* 구분선·테두리 (원본 숫자 그대로) */
   --footer-link: #333; /* 바로가기·약관 링크 */
   --footer-emphasis: #2061dd; /* 개인정보처리방침 (원본 --brand-primary-60) */
@@ -1955,7 +1646,6 @@ button:focus-visible {
   border-top: 1px solid var(--footer-line);
   background-color: #f0f0f0; /* 푸터 배경 (원본 #footer) */
 }
-/* 관련 링크 영역은 흰색 배경 */
 .footer-related {
   background-color: var(--color-white); /* 관련 링크 줄만 흰색 */
 }
@@ -1966,7 +1656,6 @@ button:focus-visible {
   max-width: var(--layout-max);
   margin: 0 auto;
 }
-/* 관련 링크 개별 항목 */
 .footer-related .related-item {
   position: relative;
   flex: 0 0 25%; /* 4칸 × 320 (원본 flex-basis 25%) */
@@ -1975,7 +1664,6 @@ button:focus-visible {
 .footer-related .related-item:last-child {
   border-right: 1px solid var(--footer-line);
 }
-/* 관련 링크 안의 텍스트와 아이콘 배치 */
 .footer-related .related-link {
   display: flex;
   align-items: center;
@@ -1989,8 +1677,6 @@ button:focus-visible {
   letter-spacing: normal;
   color: var(--color-text);
 }
-
-/* 관광 안내 전화 정보 배치 */
 .footer-related .tour-call > span {
   display: flex;
   flex: 1; /* 두 묶음이 같은 너비 */
@@ -2002,8 +1688,6 @@ button:focus-visible {
   width: 50px;
   height: 20px;
 }
-
-/* 관련 링크 아이콘 크기 */
 .footer-related .related-icon {
   display: flex;
   width: 20px;
@@ -2013,9 +1697,7 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
-
 /* 여닫는 레이어: 처음엔 숨김 → JS 단계에서 .is-open (열린 모양은 2026-12-09 원본 측정) */
-/* 관련 레이어는 기본적으로 숨김 */
 .footer-related .talk-layer,
 .footer-related .related-layer {
   display: none;
@@ -2034,18 +1716,15 @@ button:focus-visible {
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
   z-index: 122;
 }
-/* JS가 is-open 클래스를 추가하면 말풍선 표시 */
 .footer-related .talk-layer.is-open {
   display: block;
 }
-/* 상담 레이어 제목 */
 .footer-related .talk-layer h2 {
   padding: 10px 0;
   font-size: 17px;
   font-weight: 700;
   line-height: 1.4;
 }
-/* 상담 레이어 닫기 버튼 */
 .footer-related .talk-layer .layer-close {
   position: absolute;
   top: 21px;
@@ -2058,7 +1737,6 @@ button:focus-visible {
   width: 100%;
   height: 100%;
 }
-/* 상담 항목 카드 */
 .footer-related .talk-item {
   margin-bottom: 10px;
   padding: 10px 15px 10px 20px;
@@ -2066,19 +1744,16 @@ button:focus-visible {
   border-radius: 6px;
   background-color: var(--color-white);
 }
-/* 상담 카드 안의 링크 */
 .footer-related .talk-item a {
   display: flex;
   align-items: center;
   gap: 15px;
 }
-/* 상담 카드 이미지 */
 .footer-related .talk-item img {
   flex: 0 0 65px;
   width: 65px;
   height: 65px;
 }
-/* 상담 카드 설명 */
 .footer-related .talk-item p {
   font-size: 15px;
   font-weight: var(--fw-semibold);
@@ -2094,7 +1769,6 @@ button:focus-visible {
 }
 
 /* 관광정보 · 유관기관 목록 (원본 .related_detail): 화면 전체를 덮는 창 */
-/* 관광정보, 유관기관 목록을 화면 전체에 표시 */
 .footer-related .related-layer {
   position: fixed;
   left: 0;
@@ -2104,39 +1778,32 @@ button:focus-visible {
   background-color: #f0f0f0;
   z-index: 130;
 }
-/* JS가 is-open 클래스를 추가하면 목록 표시 */
 .footer-related .related-layer.is-open {
   display: flex;
   align-items: center; /* 목록을 화면 세로 가운데에 */
 }
-/* 목록 내용을 가운데 정렬하는 영역 */
 .footer-related .related-inner {
   position: relative;
   width: 100%;
   max-width: var(--layout-max);
   margin: 0 auto;
 }
-/* 목록 제목 */
 .footer-related .related-inner strong {
   font-size: 32px;
   font-weight: var(--fw-semibold);
   line-height: 1.4;
   letter-spacing: var(--ls-base);
 }
-
-/* 관련 기관 목록을 여러 줄로 배치 */
 .footer-related .related-inner ul {
   display: flex;
   flex-wrap: wrap;
   gap: 56px 20px;
   margin-top: 80px;
 }
-/* 목록 항목 크기 */
 .footer-related .related-inner li {
   width: 305px;
   height: 22px; /* 원본 칸 높이 (링크 26은 살짝 넘침) → 4줄 256 */
 }
-/* 관련 기관 링크 */
 .footer-related .related-inner li a {
   display: flex;
   font-size: var(--fs-lg);
@@ -2145,8 +1812,6 @@ button:focus-visible {
   letter-spacing: normal;
   color: var(--footer-link);
 }
-
-/* 목록 닫기 버튼 */
 .footer-related .related-inner .layer-close {
   position: absolute;
   top: 0;
@@ -2166,17 +1831,14 @@ button:focus-visible {
   padding: 40px 0;
   border-top: 1px solid var(--footer-line);
 }
-/* 회사 정보 전체 너비 */
 .footer-inner {
   max-width: var(--layout-max);
   margin: 0 auto;
 }
-/* 푸터 로고 */
 .footer-logo img {
   display: block;
   width: 150px;
 }
-/* 회사 정보와 바로가기 영역을 양쪽에 배치 */
 .footer-info {
   display: flex;
   justify-content: space-between;
@@ -2188,7 +1850,6 @@ button:focus-visible {
 .footer-addr address {
   font-style: normal;
 }
-/* 회사 주소와 사업자 정보 */
 .footer-addr ul {
   margin-top: 20px;
 }
@@ -2201,14 +1862,12 @@ button:focus-visible {
 .footer-addr li span {
   font-weight: var(--fw-extrabold);
 }
-/* 바로가기와 SNS 영역 */
 .footer-links {
   display: flex;
   flex-direction: column;
   justify-content: flex-end; /* 내용을 아래쪽에 (주소 묶음과 바닥 맞춤) */
   width: 320px;
 }
-/* 오시는 길 등 바로가기 링크 */
 .footer-links .direction-link {
   display: flex;
   align-self: flex-start; /* 글자 길이만큼만 */
@@ -2221,27 +1880,21 @@ button:focus-visible {
 .footer-links .direction-link + .direction-link {
   margin-top: var(--space-2);
 }
-
-/* 바로가기 아이콘 영역 */
 .footer-links .direction-link span {
   display: flex;
   width: 20px;
   height: 20px;
 }
-/* 화살표 방향 변경 */
 .footer-links .direction-link img {
   width: 100%;
   height: 100%;
   transform: rotate(-90deg); /* 아래 화살표 그림 → 오른쪽 (원본 rt) */
 }
-
-/* SNS 아이콘 목록 */
 .footer-links .sns-list {
   display: flex;
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
-/* SNS 아이콘 버튼 */
 .footer-links .sns-list a {
   display: flex;
   align-items: center;
@@ -2262,12 +1915,10 @@ button:focus-visible {
   padding-top: 40px;
   border-top: 1px solid var(--footer-line);
 }
-/* 약관 링크와 인증 마크를 양쪽으로 배치 */
 .footer-bottom .fnb {
   display: flex;
   justify-content: space-between;
 }
-/* 약관 링크 목록 */
 .footer-bottom .fnb-list {
   display: flex;
   flex-wrap: wrap;
@@ -2281,13 +1932,10 @@ button:focus-visible {
   display: block;
   color: var(--footer-link);
 }
-
-/* 개인정보처리방침 강조 */
 .footer-bottom .fnb-list .fnb-emphasis {
   font-weight: var(--fw-semibold);
   color: var(--footer-emphasis);
 }
-/* 인증 마크 목록 */
 .footer-bottom .cert-list {
   display: flex;
   gap: 20px;
@@ -2300,7 +1948,6 @@ button:focus-visible {
   width: auto;
   height: 100%;
 }
-/* 저작권 문구 */
 .footer-bottom .copyright {
   margin-top: var(--space-6);
   font-size: 17px;
@@ -2310,7 +1957,6 @@ button:focus-visible {
 /* footer styling end */
 
 /* study modal */
-/* 모달 전체 화면 배경 */
 .modal {
   position: fixed;
   left: 0;
@@ -2327,7 +1973,6 @@ button:focus-visible {
 .modal.close {
   /* display: none; */
 }
-/* 화면 가운데에 표시되는 모달 창 */
 .modal-inner {
   position: absolute;
   left: 50%;
@@ -2340,7 +1985,6 @@ button:focus-visible {
   flex-direction: column;
   align-items: center;
 }
-/* 모달 제목 */
 .modal-inner strong {
   width: 100%;
   font-size: 24px;
@@ -2348,12 +1992,10 @@ button:focus-visible {
   text-align: center;
   margin-bottom: 8px;
 }
-/* 모달 설명 */
 .modal-inner p {
   font-size: 18px;
   margin-bottom: 20px;
 }
-/* 모달 안의 링크 버튼 */
 .modal-inner a {
   display: flex;
   align-items: center;
@@ -2365,7 +2007,6 @@ button:focus-visible {
   margin-bottom: 4px;
   border-radius: 999px;
 }
-/* 모달 닫기 버튼 */
 .modal-inner .modal-close {
   font-size: 18px;
   font-weight: 800;
